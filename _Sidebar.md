@@ -1,0 +1,35 @@
+### AdfurikunSDK Cocos2dx について
+* [[更新履歴]]
+  * [[3.0.0での変更点]]
+* 対応バージョン・要件
+  * [[Cocos2d-x]]
+  * [[iOS]]
+  * [[Android]]
+
+### SDKの組み込み
+* iOS
+  * [SDKの組み込み](./integrate_iOS)
+  * (任意)[アドネットワーク別導入方法](./integrate_adnw_iOS)
+* Android
+  * [SDKの組み込み](./integrate_Android)
+  * (任意)[アドネットワーク別導入方法](./integrate_adnw_Android)
+
+### 広告SDKの実装
+* リワード広告
+  * [[リワード実装方法]]
+  * [[リワード広告クラスの説明]]
+* インタースティシャル広告
+  * [[インタースティシャル実装方法]]
+  * [[インタースティシャル広告クラスの説明]]
+* インフィード広告
+  * [[インフィード広告実装方法]]
+  * [[インフィード広告クラスの説明]]
+  * [[インフィード広告実装のベストプラクティス]]
+
+### その他
+* [[サンプルアプリのビルド]]
+* [[AdfurikunSDKのアップデート]]
+* [[フリークエンシーキャップ]]
+* [iOSアプリ申請時の注意点](https://github.com/glossom-dev/AdfurikunSDK-iOS/wiki/アプリ申請時の注意点)
+
+### [FAQ](https://support.adfurikun.jp/hc/ja)
