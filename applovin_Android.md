@@ -8,7 +8,7 @@
 
 #### 配信条件に関して
 
-- Applovinの動画広告は、現状 **Android 4.2 (API 17)** 以上の端末にのみ配信する設定になっております。こちらは動画リワード動画インタースティシャル・動画ネイティブに共通した仕様です。
+- Applovinの動画広告は、現状 **Android 4.2 (API 17)** 以上の端末にのみ配信する設定になっております。こちらは動画リワード・インタースティシャルに共通した仕様です。
 
 #### 導入手順
 [SDK導入ページ](integrate_Android#sdk導入方法)の「4. AdNetworkの導入」で導入済みの場合は不要です。
@@ -25,7 +25,7 @@ repositories {
 }
 
 dependencies {
-    implementation 'com.applovin:applovin-sdk:9.13.4'
+    implementation 'com.applovin:applovin-sdk:9.14.8'
 }
 ```
 
