@@ -33,5 +33,6 @@
 * [[AdfurikunSDKのアップデート]]
 * [[フリークエンシーキャップ]]
 * [iOSアプリ申請時の注意点](https://github.com/glossom-dev/AdfurikunSDK-iOS/wiki/アプリ申請時の注意点)
+* [iOS14対応について](https://github.com/glossom-dev/AdfurikunSDK-iOS/wiki/iOS14対応について)
 
 ### [FAQ](https://support.adfurikun.jp/hc/ja)
