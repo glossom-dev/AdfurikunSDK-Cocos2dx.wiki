@@ -291,56 +291,6 @@ public class AppActivity extends Cocos2dxActivity{
 }
 ```
 
-## ネイティブFLEX広告導入
-
-1. サンプルに同梱している「**Classes/adfurikun**」フォルダを、アプリのプロジェクトの「 **Classes**」にコピーしてください。<br>
-2. 同様に、「**AdfurikunRewardActivityBridge.java**」が入っている「**src/jp**」フォルダをアプリのプロジェクトの「**src**」にコピーしてください。<br>
-3. 同様に、「**/AdfurikunSampleCocos2dx/proj.android-studio_v3/app/src/jp**」フォルダをアプリのプロジェクトの「**src**」にコピーしてください。<br>
-4. アプリのプロジェクトの「**src/jni/Android.mk**」ファイルに「**ADFMovieReward.cpp**」と「**jp_tjkapp_adfurikun_moviereward_cocos2dx_AdfurikunRewardActivityBridge.cpp**」を追加します。
-
-### ネイティブFLEX広告 ライフサイクル
-
-追加した動画リワードSDKのサポートクラスは、Activityのライフサイクルに合わせる必要があります。<br>
-アプリで使用するActivityに、サポートクラスのライフサイクルメソッドを記述して下さい。
-
-```java
-public class AppActivity extends Cocos2dxActivity{
-	AdfurikunNativeAdFlexActivityBridge mAdfurikunNativeAdFlexBridge;
-
-	@Override
-	protected void onCreate(Bundle savedInstanceState) {
-		super.onCreate(savedInstanceState);
-		// サポートクラス インスタンス作成
-        mAdfurikunNativeAdFlexBridge = new
-		AdfurikunNativeAdFlexActivityBridge(this);
-	}
-
-    @Override
-	protected void onResume() {
-		super.onResume();
-		// onResume内でNativeAdFlexActivityBridge onResumeメソッドを
-    	// 呼び出してください
-		mAdfurikunNativeAdFlexBridge.onResume();
-	}
-
-	@Override
-	protected void onPause() {
-		// onPause内でNativeAdFlexActivityBridge onPauseメソッドを
-		// 呼び出してください
-    	mAdfurikunNativeAdFlexBridge.onPause();
-    	super.onPause();
-	}
-
-	@Override
-	protected void onDestroy() {
-		// onDestroy内でNativeAdFlexActivityBridge onDestroyメソッドを
-    	// 呼び出してください
-    	mAdfurikunNativeAdFlexBridge.onDestroy();
-    	super.onDestroy();
-	}
-}
-```
-
 ## ProGuardの設定
 
 1. ProGuardを有効にする場合 、以下の内容を**proguard-rules.pro**へ追記してください。<br>
@@ -396,15 +346,15 @@ AndroidManifest.xmlにて、以下のように設定が必須となります。
 
 2.17.0以前
 ```xml
-<activity android:name="com.glossomads.View.GlossomAdsFullScreen" 
+<activity android:name="com.glossomads.View.GlossomAdsFullScreen"
           android:configChanges="keyboardHidden|orientation|screenSize"
           android:theme="@android:style/Theme.Black.NoTitleBar.Fullscreen" />
 ```
 
 2.18.0以降
 ```xml
-<activity android:name="com.glossomads.sdk.GlossomAdsFullScreen" 
-          android:configChanges="keyboardHidden|orientation|screenSize" 
+<activity android:name="com.glossomads.sdk.GlossomAdsFullScreen"
+          android:configChanges="keyboardHidden|orientation|screenSize"
           android:hardwareAccelerated="true"
           android:theme="@android:style/Theme.Black.NoTitleBar.Fullscreen" />
 <activity android:name="com.glossomads.sdk.GlossomBillboardAdActivity"
@@ -426,7 +376,7 @@ AAR内で定義されていますので、実行時にマージされて有効�
 Google Mobile Ads SDK(google-play-serivces.jar)向けに以下の要素を追加します。
 
 ```xml
- <meta-data android:name="com.google.android.gms.version" 
+ <meta-data android:name="com.google.android.gms.version"
             android:value="@integer/google_play_services_version" />
 ```
 
@@ -443,7 +393,7 @@ Google Mobile Ads SDK(google-play-serivces.jar)向けに以下の要素を追加
 Android OS 9以上より、http通信についてはsecurity許可が必要になりましたので、下記のように追加する必要があります。
 ```xml
  <application
-      android:networkSecurityConfig="@xml/network_security_config" 
+      android:networkSecurityConfig="@xml/network_security_config"
       ... >
 ```
 

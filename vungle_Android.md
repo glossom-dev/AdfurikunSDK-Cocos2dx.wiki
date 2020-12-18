@@ -4,7 +4,6 @@
 
 - リワード広告
 - インタースティシャル広告
-- ネイティブ広告（FLEX）
 
 #### 導入手順
 [SDK導入ページ](integrate_Android#sdk導入方法)の「4. AdNetworkの導入」で導入済みの場合は不要です。
@@ -24,7 +23,7 @@ repositories {
 }
 
 dependencies {
-    implementation 'com.github.vungle:vungle-android-sdk:6.7.1'
+    implementation 'com.github.vungle:vungle-android-sdk:6.8.1'
     // AndroidXライブラリ
     implementation 'androidx.annotation:annotation:x.x.x'
     implementation 'androidx.appcompat:appcompat:x.x.x'

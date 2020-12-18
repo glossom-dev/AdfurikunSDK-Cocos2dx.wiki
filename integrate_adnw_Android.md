@@ -12,4 +12,3 @@
   * [Facebook](./facebook_Android)
   * [Pangle](./pangle_Android)
   * [AdMob](./admob_Android)
-  * [MoPub](./mopub_Android)

@@ -24,7 +24,7 @@ repositories {
 }
 
 dependencies {
-    implementation 'com.amoad:amoad-sdk:5.2.17'
+    implementation 'com.amoad:amoad-sdk:5.2.18'
     // AndroidXライブラリ
     implementation 'androidx.annotation:annotation:x.x.x'
     implementation 'androidx.appcompat:appcompat:x.x.x'
