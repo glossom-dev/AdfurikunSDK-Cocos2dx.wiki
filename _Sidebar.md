@@ -1,5 +1,7 @@
 ### AdfurikunSDK Cocos2dx について
 * [[更新履歴]]
+
+  * [※【重要】iOS14対応について](https://github.com/glossom-dev/AdfurikunSDK-iOS/wiki/iOS14対応について)
   * [[3.0.0での変更点]]
 * 対応バージョン・要件
   * [[Cocos2d-x]]
@@ -32,7 +34,7 @@
 * [[サンプルアプリのビルド]]
 * [[AdfurikunSDKのアップデート]]
 * [[フリークエンシーキャップ]]
+* [※【重要】iOS14対応について](https://github.com/glossom-dev/AdfurikunSDK-iOS/wiki/iOS14対応について)
 * [iOSアプリ申請時の注意点](https://github.com/glossom-dev/AdfurikunSDK-iOS/wiki/アプリ申請時の注意点)
-* [iOS14対応について](https://github.com/glossom-dev/AdfurikunSDK-iOS/wiki/iOS14対応について)
 
 ### [FAQ](https://support.adfurikun.jp/hc/ja)
