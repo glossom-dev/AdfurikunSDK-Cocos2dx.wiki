@@ -23,7 +23,7 @@ repositories {
 }
 
 dependencies {
-    implementation 'com.github.vungle:vungle-android-sdk:6.8.1'
+    implementation 'com.github.vungle:vungle-android-sdk:6.9.1'
     // AndroidXライブラリ
     implementation 'androidx.annotation:annotation:x.x.x'
     implementation 'androidx.appcompat:appcompat:x.x.x'
