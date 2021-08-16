@@ -1,7 +1,8 @@
 ### AdfurikunSDK Cocos2dx について
 * [[更新履歴]]
   * [※【重要】iOS14対応について](https://github.com/glossom-dev/AdfurikunSDK-iOS/wiki/iOS14対応について)
-  * [[3.0.0での変更点]]
+  * [[adfurikunSDK_Cocos2dx_3.0.0での変更点]]
+  * [[旧SDK（adfurikunSDK_Cocos2dx）からアップデートする場合]]
 * 対応バージョン・要件
   * [[Cocos2d-x]]
   * [[iOS]]
@@ -10,7 +11,6 @@
 ### SDKの組み込み
 * iOS
   * [SDKの組み込み](./integrate_iOS)
-  * (任意)[アドネットワーク別導入方法](./integrate_adnw_iOS)
 * Android
   * [SDKの組み込み](./integrate_Android)
   * (任意)[アドネットワーク別導入方法](./integrate_adnw_Android)
