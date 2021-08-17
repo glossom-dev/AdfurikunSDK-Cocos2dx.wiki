@@ -1,6 +1,10 @@
 ## SDK導入方法
 
-1. 使用するCocos2dxのバージョンが3.x.xの場合は、パッケージ内の**Classes/v3/adfurikun/ADFMovieReward.h**をXcodeにドラッグ&ドロップします。<br>
+# 1. adfurikunPlugin_Cocos2dxを管理画面からダウンロード
+(アドフリくん管理画面のダウンロードページ)[https://adfurikun.jp/adfurikun/download]からCocos2dx SDKをダウンロードします。
+
+# 2. adfurikunPlugin_Cocos2dxをXcodeに導入
+使用するCocos2dxのバージョンが3.x.xの場合は、パッケージ内の**Classes/v3/adfurikun/ADFMovieReward.h**をXcodeにドラッグ&ドロップします。<br>
 Cocos2dxのバージョンが2.x.xの場合は、パッケージ内の**Classes/v2/adfurikun/ADFMovieReward.h**をXcodeにドラッグ&ドロップします。<br>
 「Add to targets」で対象のプロジェクトを選択してFinishを押下します。
 
@@ -11,22 +15,29 @@ Cocos2dxのバージョンが2.x.xの場合は、パッケージ内の**Classes/
 
 ![Android Studio](images/setting/iOS/1-1-2.png)
 
-<span style="color:red;">上記の手順では全アドネットワークのSDKが導入されますので、必要に応じてプロジェクトから各SDKを削除して下さい。<br>
+# 2. アドフリくんiOS SDKを導入
+## CocoaPodsを利用する場合
+iOSマニュアルの[CocoaPodsを利用する場合](https://github.com/glossom-dev/AdfurikunSDK-iOS/wiki/CocoaPodsを利用する場合)を参考に導入して下さい。
 
-3. **Build Phases > Link Binary With Libraries**を展開して+ボタンを押下します。<br>
-4. 導入するアドネットワークに応じて必要なframeworkを追加します。
-5. **Targets > Build Settings > Linking > Other Linker Flags**を展開して、下記の2つのフラグを設定してください。
-
+### トラブルシューティング
+### pod install で警告が出力された場合について
+pod installで以下のような警告が出力された場合<br>
+![Android Studio](images/setting/iOS/1-1-5.png)<br>
+XcodeのTARGETS > Build Phases の以下設定に`$(inherited)`を追加する必要があります。
 ```
--ObjC
--fobjc-arc
+・GCC_PREPROCESSOR_DEFINITIONS
+・LIBRARY_SEARCH_PATHS
+・VALID_ARCHS
+・OTHER_LDFLAGS
 ```
+![Android Studio](images/setting/iOS/1-1-6.png)
 
-![Android Studio](images/setting/iOS/1-1-3.png)
+## 手動で導入する場合
+(アドフリくん管理画面のダウンロードページ)[https://adfurikun.jp/adfurikun/download]からiOS SDKをダウンロードします。<br>
+iOSマニュアルの[手動で追加する場合](https://github.com/gree-glossom/gls-adfurikunsdk-ios-manual/wiki/手動で追加する場合)を参考に導入して下さい。
 
-## その他
-
-### アドネットワークファイルでのビルドエラーについて
+### トラブルシューティング
+#### アドネットワークファイルでのビルドエラーについて
 
 [ARC環境でない場合]Build Phases > Compile Sourcesを展開して、全てのアドネットワークファイルのCompile Flags に **-fobjc-arc** を設定して下さい。
 
