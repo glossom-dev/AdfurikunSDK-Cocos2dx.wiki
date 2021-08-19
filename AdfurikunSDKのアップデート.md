@@ -6,7 +6,8 @@
 
 ## Android
 - 「proj.android-studio/app/src/jp」以下のファイルを全て、プロジェクトの「src」配下にある既存のファイルと入れ替えてください。
-- 利用されているアドネットワークに更新がある場合は、「Android_libs」以下の各アドネットワークのjar及びaarを、アプリの[libs]フォルダにある既存のjarまたはaarと入れ替えてください。その際にAndroidManifest.xml、proguard-rules.proなどに変更がないか合わせて、各アドネットワークの項目ページをご確認ください。
+- (アドフリくん管理画面のダウンロードページ)[https://adfurikun.jp/adfurikun/download]からAndroid SDKをダウンロードします。
+- 利用されているアドネットワークに更新がある場合は、「ダウンロードしたAndroid SDKのlibsフォルダ」以下の各アドネットワークのjar及びaarを、アプリの[libs]フォルダにある既存のjarまたはaarと入れ替えてください。その際にAndroidManifest.xml、proguard-rules.proなどに変更がないか合わせて、各アドネットワークの項目ページをご確認ください。
  
 ## iOS
 ### アドフリくんiOS SDKを更新する

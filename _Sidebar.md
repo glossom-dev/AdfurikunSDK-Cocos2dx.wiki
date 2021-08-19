@@ -13,7 +13,6 @@
   * [SDKの組み込み](./integrate_iOS)
 * Android
   * [SDKの組み込み](./integrate_Android)
-  * (任意)[アドネットワーク別導入方法](./integrate_adnw_Android)
 
 ### 広告SDKの実装
 * リワード広告
