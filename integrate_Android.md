@@ -4,29 +4,33 @@
 「google-play-services_lib」を導入していない場合は、build.gradleに記述を追加してください。<br>
 アドフリくん単体では「play-services-ads」のみで構いません。<br>
 
-2. アプリのプロジェクトに「**libs**」フォルダがない場合は、作成してください。<br>
-上記の「**libs**」フォルダに「**/Android_libs**」の中身をコピーしてください。<br>
+2. (アドフリくん管理画面のダウンロードページ)[https://adfurikun.jp/adfurikun/download]からAndroid SDKをダウンロードします。<br>
 
-3. build.gradle (Module: app)に以下を追記してください。<br>
+3. アプリのプロジェクトに「**libs**」フォルダがない場合は、作成してください。<br>
+上記の「**libs**」フォルダに「**2.でダウンロードしたAndroid SDKのlibsフォルダ**」の中身をコピーしてください。<br>
+
+4. build.gradle (Module: app)に以下を追記してください。<br>
 SDKの導入
-*x.y.zは実際のバージョンへ書き替えてください*
+*x.y.zとxxxxは実際のバージョンへ書き替えてください*
 ```
-//設定箇所root/app/build.gradle
+//　設定箇所root/app/build.gradle
 dependencies {
     implementation files('libs/adfurikunsdk-x.y.z.aar')
+	implementation files('libs/pangle-sdk-x.y.z.aar')	// Five広告導入時、追加する必要があり。
+	implementation files('libs/FiveAd-xxxx.jar')		// Pangle広告導入時、追加する必要があり。
 }
 ```
 
-4. Adnetworkの導入
+5. Adnetworkの導入
 ```
-//設定箇所root/app/build.gradle
-  apply from: 'libs/adfurikunsdk-adnw-maven.gradle'
+//　設定箇所root/app/build.gradle
+apply from: 'libs/adfurikunsdk-adnw-maven.gradle'
 ```
 
-5. Support Libraryの導入
+6. Support Libraryの導入
 ```
-//設定箇所root/app/build.gradle
-  apply from: 'libs/adfurikunsdk-support-legacy.gradle'
+//　設定箇所root/app/build.gradle
+apply from: 'libs/adfurikunsdk-support-androidx.gradle'
 ```
 
 *詳細は、[Android版マニュアル](https://github.com/glossom-dev/AdfurikunSDK-Android/wiki)をご参考下さい。*

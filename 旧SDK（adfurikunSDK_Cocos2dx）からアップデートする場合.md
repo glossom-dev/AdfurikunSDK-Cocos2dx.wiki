@@ -5,6 +5,8 @@ adfurikunPlugin_Cocos2dx_1.0.0から、旧SDKでは同封されていたアド�
 ## 旧SDK（adfurikunSDK_Cocos2dx）からアップデートする
 
 ### Android
+AndroidStudioプロジェクトに追加された以下を削除頂き、<a href="https://github.com/glossom-dev/AdfurikunSDK-Cocos2dx/wiki/integrate_Android">SDKの組み込み</a>を参考に導入をお願い致します。<br>
+- 「libs」フォルダに入っているAARとJar
 
 ### iOS
 Xcodeプロジェクトに追加された以下を削除頂き、<a href="https://github.com/glossom-dev/AdfurikunSDK-Cocos2dx/wiki/integrate_iOS">SDKの組み込み</a>を参考に導入をお願い致します。<br>
