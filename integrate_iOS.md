@@ -1,9 +1,9 @@
 ## SDK導入方法
 
-# 1. adfurikunPlugin_Cocos2dxを管理画面からダウンロード
+## 1. adfurikunPlugin_Cocos2dxを管理画面からダウンロード
 [アドフリくん管理画面のダウンロードページ](https://adfurikun.jp/adfurikun/download)からCocos2dx SDKをダウンロードします。
 
-# 2. adfurikunPlugin_Cocos2dxをXcodeに導入
+## 2. adfurikunPlugin_Cocos2dxをXcodeに導入
 使用するCocos2dxのバージョンが3.x.xの場合は、パッケージ内の**Classes/v3/adfurikun/ADFMovieReward.h**をXcodeにドラッグ&ドロップします。<br>
 Cocos2dxのバージョンが2.x.xの場合は、パッケージ内の**Classes/v2/adfurikun/ADFMovieReward.h**をXcodeにドラッグ&ドロップします。<br>
 「Add to targets」で対象のプロジェクトを選択してFinishを押下します。
@@ -15,7 +15,7 @@ Cocos2dxのバージョンが2.x.xの場合は、パッケージ内の**Classes/
 
 ![Android Studio](images/setting/iOS/1-1-2.png)
 
-# 2. アドフリくんiOS SDKを導入
+## 3. アドフリくんiOS SDKを導入
 
 <details>
     <summary><u><b>CocoaPodsを利用する場合</b></u></summary>
