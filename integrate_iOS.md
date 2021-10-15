@@ -1,7 +1,7 @@
 ## SDK導入方法
 
 # 1. adfurikunPlugin_Cocos2dxを管理画面からダウンロード
-(アドフリくん管理画面のダウンロードページ)[https://adfurikun.jp/adfurikun/download]からCocos2dx SDKをダウンロードします。
+[アドフリくん管理画面のダウンロードページ](https://adfurikun.jp/adfurikun/download)からCocos2dx SDKをダウンロードします。
 
 # 2. adfurikunPlugin_Cocos2dxをXcodeに導入
 使用するCocos2dxのバージョンが3.x.xの場合は、パッケージ内の**Classes/v3/adfurikun/ADFMovieReward.h**をXcodeにドラッグ&ドロップします。<br>
@@ -16,7 +16,10 @@ Cocos2dxのバージョンが2.x.xの場合は、パッケージ内の**Classes/
 ![Android Studio](images/setting/iOS/1-1-2.png)
 
 # 2. アドフリくんiOS SDKを導入
-## CocoaPodsを利用する場合
+
+<details>
+    <summary><u><b>CocoaPodsを利用する場合</b></u></summary>
+    <br>
 iOSマニュアルの[CocoaPodsを利用する場合](https://github.com/glossom-dev/AdfurikunSDK-iOS/wiki/CocoaPodsを利用する場合)を参考に導入して下さい。
 
 ### トラブルシューティング
@@ -32,8 +35,12 @@ XcodeのTARGETS > Build Phases の以下設定に`$(inherited)`を追加する�
 ```
 ![Android Studio](images/setting/iOS/1-1-6.png)
 
-## 手動で導入する場合
-(アドフリくん管理画面のダウンロードページ)[https://adfurikun.jp/adfurikun/download]からiOS SDKをダウンロードします。<br>
+</details>
+
+<details>
+    <summary><u><b>手動で導入する場合</b></u></summary>
+    <br>
+[アドフリくん管理画面のダウンロードページ](https://adfurikun.jp/adfurikun/download)からiOS SDKをダウンロードします。<br>
 iOSマニュアルの[手動で追加する場合](https://github.com/gree-glossom/gls-adfurikunsdk-ios-manual/wiki/手動で追加する場合)を参考に導入して下さい。
 
 ### トラブルシューティング
@@ -42,3 +49,5 @@ iOSマニュアルの[手動で追加する場合](https://github.com/gree-gloss
 [ARC環境でない場合]Build Phases > Compile Sourcesを展開して、全てのアドネットワークファイルのCompile Flags に **-fobjc-arc** を設定して下さい。
 
 ![Android Studio](images/setting/iOS/1-1-4.png)
+
+</details>
