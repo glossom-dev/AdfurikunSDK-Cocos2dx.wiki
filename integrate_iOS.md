@@ -20,7 +20,7 @@ Cocos2dxのバージョンが2.x.xの場合は、パッケージ内の**Classes/
 <details>
     <summary><u><b>CocoaPodsを利用する場合</b></u></summary>
     <br>
-iOSマニュアルの[CocoaPodsを利用する場合](https://github.com/glossom-dev/AdfurikunSDK-iOS/wiki/CocoaPodsを利用する場合)を参考に導入して下さい。
+iOSマニュアルの<a href="https://github.com/glossom-dev/AdfurikunSDK-iOS/wiki/CocoaPodsを利用する場合">CocoaPodsを利用する場合</a>を参考に導入して下さい。
 
 ### トラブルシューティング
 ### pod install で警告が出力された場合について
@@ -40,8 +40,8 @@ XcodeのTARGETS > Build Phases の以下設定に`$(inherited)`を追加する�
 <details>
     <summary><u><b>手動で導入する場合</b></u></summary>
     <br>
-[アドフリくん管理画面のダウンロードページ](https://adfurikun.jp/adfurikun/download)からiOS SDKをダウンロードします。<br>
-iOSマニュアルの[手動で追加する場合](https://github.com/gree-glossom/gls-adfurikunsdk-ios-manual/wiki/手動で追加する場合)を参考に導入して下さい。
+<a href="https://adfurikun.jp/adfurikun/download">アドフリくん管理画面のダウンロードページ</a>からiOS SDKをダウンロードします。<br>
+iOSマニュアルの<a href="https://github.com/gree-glossom/gls-adfurikunsdk-ios-manual/wiki/手動で追加する場合">手動で追加する場合</a>を参考に導入して下さい。
 
 ### トラブルシューティング
 #### アドネットワークファイルでのビルドエラーについて
