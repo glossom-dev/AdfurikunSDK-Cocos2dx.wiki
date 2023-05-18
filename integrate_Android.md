@@ -16,8 +16,6 @@ SDKの導入
 //　設定箇所root/app/build.gradle
 dependencies {
     implementation files('libs/adfurikunsdk-x.y.z.aar')
-	implementation files('libs/pangle-sdk-x.y.z.aar')	// Five広告導入時、追加する必要があり。
-	implementation files('libs/FiveAd-xxxx.jar')		// Pangle広告導入時、追加する必要があり。
 }
 ```
 
@@ -35,6 +33,60 @@ apply from: 'libs/adfurikunsdk-support-androidx.gradle'
 
 *詳細は、[Android版マニュアル](https://github.com/glossom-dev/AdfurikunSDK-Android/wiki)をご参考下さい。*
 
+
+## アプリ起動時広告導入
+
+1. 使用しているCocos2dxのバージョンが3.x.xの場合は、サンプルに同梱している「**Classes/v3/adfurikun**」フォルダを、アプリのプロジェクトの「 **Classes**」にコピーしてください。<br>
+Cocos2dxのバージョンが2.x.xの場合は、サンプルに同梱している「**Classes/v2/adfurikun**」フォルダを、アプリのプロジェクトの「 **Classes**」にコピーしてください。<br>
+
+2. 同様に、「**/AdfurikunSampleCocos2dx/proj.android-studio_v3/app/src/jp**」フォルダをアプリのプロジェクトの「**src**」にコピーしてください。<br>
+3. アプリのプロジェクトの「**src/jni/Android.mk**」ファイルに「**ADFMovieReward.cpp**」と「**jp_tjkapp_adfurikun_appopenad_cocos2dx_AdfurikunAppOpenAdActivityBridge.cpp**」を追加します。
+
+![Android Studio](images/setting/android/1-1-1.png)
+
+### アプリ起動時広告 ライフサイクル
+
+追加したアプリ起動時SDKのサポートクラスは、Activityのライフサイクルに合わせる必要があります。<br>
+アプリで使用するActivityに、サポートクラスのライフサイクルメソッドを記述して下さい。
+
+```java
+public class AppActivity extends Cocos2dxActivity{
+	AdfurikunAppOpenAdActivityBridge mAdfurikunAppOpenAdBridge;
+
+	@Override
+	protected void onCreate(Bundle savedInstanceState) {
+		super.onCreate(savedInstanceState);
+		// サポートクラス インスタンス作成
+        mAdfurikunAppOpenAdBridge = new
+		AdfurikunAppOpenAdActivityBridge(this);
+	}
+
+    @Override
+	protected void onResume() {
+		super.onResume();
+		// onResume内でAppOpenAdActivityBridge onResumeメソッドを
+    	// 呼び出してください
+		mAdfurikunAppOpenAdBridge.onResume();
+	}
+
+	@Override
+	protected void onPause() {
+		// onPause内でAppOpenAdActivityBridge onPauseメソッドを
+		// 呼び出してください
+    	mAdfurikunAppOpenAdBridge.onPause();
+    	super.onPause();
+	}
+
+	@Override
+	protected void onDestroy() {
+		// onDestroy内でAppOpenAdActivityBridge onDestroyメソッドを
+    	// 呼び出してください
+    	mAdfurikunAppOpenAdBridge.onDestroy();
+    	super.onDestroy();
+	}
+}
+```
+
 ## リワード広告導入
 
 1. 使用しているCocos2dxのバージョンが3.x.xの場合は、サンプルに同梱している「**Classes/v3/adfurikun**」フォルダを、アプリのプロジェクトの「 **Classes**」にコピーしてください。<br>
@@ -42,8 +94,6 @@ Cocos2dxのバージョンが2.x.xの場合は、サンプルに同梱してい�
 
 2. 同様に、「**/AdfurikunSampleCocos2dx/proj.android-studio_v3/app/src/jp**」フォルダをアプリのプロジェクトの「**src**」にコピーしてください。<br>
 3. アプリのプロジェクトの「**src/jni/Android.mk**」ファイルに「**ADFMovieReward.cpp**」と「**jp_tjkapp_adfurikun_moviereward_cocos2dx_AdfurikunRewardActivityBridge.cpp**」を追加します。
-
-![Android Studio](images/setting/android/1-1-1.png)
 
 ### リワード広告 ライフサイクル
 
@@ -92,7 +142,7 @@ public class AppActivity extends Cocos2dxActivity{
 
 1. サンプルに同梱している「**Classes/adfurikun**」フォルダを、アプリのプロジェクトの「 **Classes**」にコピーしてください。<br>
 2. 同様に、「**/AdfurikunSampleCocos2dx/proj.android-studio_v3/app/src/jp**」フォルダをアプリのプロジェクトの「**src**」にコピーしてください。<br>
-3. アプリのプロジェクトの「**src/jni/Android.mk**」ファイルに「**ADFMovieReward.cpp**」と「**jp_tjkapp_adfurikun_moviereward_cocos2dx_AdfurikunInterstitialActivityBridge.cpp**」を追加します。
+3. アプリのプロジェクトの「**src/jni/Android.mk**」ファイルに「**ADFMovieReward.cpp**」と「**jp_tjkapp_adfurikun_interstitial_cocos2dx_AdfurikunInterstitialActivityBridge.cpp**」を追加します。
 
 ### インタースティシャル広告 ライフサイクル
 
@@ -147,7 +197,7 @@ public class AppActivity extends Cocos2dxActivity{
 
 1. サンプルに同梱している「**Classes/adfurikun**」フォルダを、アプリのプロジェクトの「 **Classes**」にコピーしてください。<br>
 2. 同様に、「**/AdfurikunSampleCocos2dx/proj.android-studio_v3/app/src/jp**」フォルダをアプリのプロジェクトの「**src**」にコピーしてください。<br>
-3. アプリのプロジェクトの「**src/jni/Android.mk**」ファイルに「**ADFMovieReward.cpp**」と「**jp_tjkapp_adfurikun_moviereward_cocos2dx_AdfurikunNativeAdActivityBridge.cpp**」を追加します。
+3. アプリのプロジェクトの「**src/jni/Android.mk**」ファイルに「**ADFMovieReward.cpp**」と「**jp_tjkapp_adfurikun_nativead_cocos2dx_AdfurikunNativeAdActivityBridge.cpp**」を追加します。
 
 ### ネイティブ広告 ライフサイクル
 
@@ -198,7 +248,7 @@ public class AppActivity extends Cocos2dxActivity{
 
 1. サンプルに同梱している「**Classes/adfurikun**」フォルダを、アプリのプロジェクトの「 **Classes**」にコピーしてください。<br>
 2. 同様に、「**/AdfurikunSampleCocos2dx/proj.android-studio_v3/app/src/jp**」フォルダをアプリのプロジェクトの「**src**」にコピーしてください。<br>
-3. アプリのプロジェクトの「**src/jni/Android.mk**」ファイルに「**ADFMovieReward.cpp**」と「**jp_tjkapp_adfurikun_moviereward_cocos2dx_AdfurikunRectangleActivityBridge.cpp**」を追加します。
+3. アプリのプロジェクトの「**src/jni/Android.mk**」ファイルに「**ADFMovieReward.cpp**」と「**jp_tjkapp_adfurikun_rectangle_cocos2dx_AdfurikunRectangleActivityBridge.cpp**」を追加します。
 
 ### レクタングル広告 ライフサイクル
 
@@ -249,7 +299,7 @@ public class AppActivity extends Cocos2dxActivity{
 
 1. サンプルに同梱している「**Classes/adfurikun**」フォルダを、アプリのプロジェクトの「 **Classes**」にコピーしてください。<br>
 2. 同様に、「**/AdfurikunSampleCocos2dx/proj.android-studio_v3/app/src/jp**」フォルダをアプリのプロジェクトの「**src**」にコピーしてください。<br>
-3. アプリのプロジェクトの「**src/jni/Android.mk**」ファイルに「**ADFMovieReward.cpp**」と「**jp_tjkapp_adfurikun_moviereward_cocos2dx_AdfurikunBannerActivityBridge.cpp**」を追加します。
+3. アプリのプロジェクトの「**src/jni/Android.mk**」ファイルに「**ADFMovieReward.cpp**」と「**jp_tjkapp_adfurikun_banner_cocos2dx_AdfurikunBannerActivityBridge.cpp**」を追加します。
 
 ### バナー広告 ライフサイクル
 
@@ -375,23 +425,6 @@ AAR内で定義されていますので、実行時にマージされて有効�
 <span style="color:red;">※重要 : バージョン2.5から必須</span>
 
 各アドネットワーク導入の際に必要なAndroidManifestの設定は各アドネットワークのページに記載しておりますので、そちらをご確認ください。<br>
-
-**■google-play-serivces**<br>
-Google Mobile Ads SDK(google-play-serivces.jar)向けに以下の要素を追加します。
-
-```xml
- <meta-data android:name="com.google.android.gms.version"
-            android:value="@integer/google_play_services_version" />
-```
-
- versions.xmlのresources要素に含まれるinteger 値を、ご利用のGoogle Mobile Ads SDK (google-play-serivces_lib /res/values/versions.xml)と同一にします。
-
-```xml
- <?xml version="1.0" encoding="utf-8"?>
- <resources>
-	<integer name="google_play_services_version">7327000</integer>
- </resources>
-```
 
 **■networkSecurityConfig**<br>
 Android OS 9以上より、http通信についてはsecurity許可が必要になりましたので、下記のように追加する必要があります。
