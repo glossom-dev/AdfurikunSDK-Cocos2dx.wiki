@@ -20,7 +20,7 @@ Cocos2dxのバージョンが2.x.xの場合は、パッケージ内の**Classes/
 <details>
     <summary><u><b>CocoaPodsを利用する場合</b></u></summary>
     <br>
-iOSマニュアルの<a href="[https://github.com/glossom-dev/AdfurikunSDK-iOS/wiki/CocoaPodsを利用する場合](https://github.com/glossom-dev/AdfurikunSDK-iOS/wiki/アドフリくんSDKの導入#cocoapodsを使う場合)">CocoaPodsを利用する場合</a>を参考に導入して下さい。
+iOSマニュアルの<a href="https://github.com/glossom-dev/AdfurikunSDK-iOS/wiki/アドフリくんSDKの導入#cocoapodsを使う場合">CocoaPodsを利用する場合</a>を参考に導入して下さい。
 
 ### トラブルシューティング
 ### pod install で警告が出力された場合について
