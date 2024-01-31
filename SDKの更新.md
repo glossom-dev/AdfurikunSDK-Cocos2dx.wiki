@@ -7,7 +7,7 @@
 ## Android
 - 「proj.android-studio/app/src/jp」以下のファイルを全て、プロジェクトの「src」配下にある既存のファイルと入れ替えてください。
 - [アドフリくん管理画面のダウンロードページ](https://adfurikun.jp/adfurikun/download)からAndroid SDKをダウンロードします。
-- 利用されているアドネットワークに更新がある場合は、「ダウンロードしたAndroid SDKのlibsフォルダ」以下の各アドネットワークのjar及びaarを、アプリの[libs]フォルダにある既存のjarまたはaarと入れ替えてください。その際にAndroidManifest.xml、proguard-rules.proなどに変更がないか合わせて、[各アドネットワークの項目ページ](https://github.com/glossom-dev/AdfurikunSDK-Android/wiki/アドネットワーク別注意点)をご確認ください。
+- 利用されているアドネットワークに更新がある場合は、「ダウンロードしたAndroid SDKのlibsフォルダ」以下の各アドネットワークのjar及びaarを、アプリの[libs]フォルダにある既存の**adfurikunMovieRewardSDK-x.y.z.aar**と**adfurikunsdk-adnw-maven.gradle**と**adfurikunsdk-support-androidx.gradle**を入れ替えてください。その際にproguard-rules.proなどに変更がないか合わせて、[各アドネットワークの項目ページ](https://github.com/glossom-dev/AdfurikunSDK-Android/wiki/アドネットワーク別注意点)をご確認ください。
  
 ## iOS
 ### アドフリくんiOS SDKを更新する

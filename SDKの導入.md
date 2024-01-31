@@ -57,32 +57,28 @@ iOSマニュアルの<a href="https://github.com/gree-glossom/gls-adfurikunsdk-i
 ## Android
 
 ### 1. アドフリくん Android SDKを導入
-1. google-play-services_libを導入
-「google-play-services_lib」を導入していない場合は、build.gradleに記述を追加してください。<br>
-アドフリくん単体では「play-services-ads」のみで構いません。<br>
+1. [アドフリくん管理画面のダウンロードページ](https://adfurikun.jp/adfurikun/download)から**Android SDK**をダウンロードします。<br>
 
-2. [アドフリくん管理画面のダウンロードページ](https://adfurikun.jp/adfurikun/download)から**Android SDK**をダウンロードします。<br>
-
-3. アプリのプロジェクトに「**libs**」フォルダがない場合は、作成してください。<br>
+2. アプリのプロジェクトに「**libs**」フォルダがない場合は、作成してください。<br>
 上記の「**libs**」フォルダに「**2.でダウンロードしたAndroid SDKのlibsフォルダ**」の中身をコピーしてください。<br>
 
-4. build.gradle (Module: app)に以下を追記してください。<br>
+3. build.gradle (Module: app)に以下を追記してください。<br>
 SDKの導入
 *x.y.zとxxxxは実際のバージョンへ書き替えてください*
 ```
 //　設定箇所root/app/build.gradle
 dependencies {
-    implementation files('libs/adfurikunsdk-x.y.z.aar')
+    implementation files('libs/adfurikunMovieRewardSDK-x.y.z.aar')
 }
 ```
 
-5. Adnetworkの導入
+4. Adnetworkの導入
 ```
 //　設定箇所root/app/build.gradle
 apply from: 'libs/adfurikunsdk-adnw-maven.gradle'
 ```
 
-6. Support Libraryの導入
+5. Support Libraryの導入
 ```
 //　設定箇所root/app/build.gradle
 apply from: 'libs/adfurikunsdk-support-androidx.gradle'
@@ -115,30 +111,26 @@ public class AppActivity extends Cocos2dxActivity{
 	protected void onCreate(Bundle savedInstanceState) {
 		super.onCreate(savedInstanceState);
 		// サポートクラス インスタンス作成
-        mAdfurikunAppOpenAdBridge = new
-		AdfurikunAppOpenAdActivityBridge(this);
+        mAdfurikunAppOpenAdBridge = new AdfurikunAppOpenAdActivityBridge(this);
 	}
 
     @Override
 	protected void onResume() {
 		super.onResume();
-		// onResume内でAppOpenAdActivityBridge onResumeメソッドを
-    	// 呼び出してください
+		// onResume内でAppOpenAdActivityBridge onResumeメソッドを呼び出してください
 		mAdfurikunAppOpenAdBridge.onResume();
 	}
 
 	@Override
 	protected void onPause() {
-		// onPause内でAppOpenAdActivityBridge onPauseメソッドを
-		// 呼び出してください
+		// onPause内でAppOpenAdActivityBridge onPauseメソッドを呼び出してください
     	mAdfurikunAppOpenAdBridge.onPause();
     	super.onPause();
 	}
 
 	@Override
 	protected void onDestroy() {
-		// onDestroy内でAppOpenAdActivityBridge onDestroyメソッドを
-    	// 呼び出してください
+		// onDestroy内でAppOpenAdActivityBridge onDestroyメソッドを呼び出してください
     	mAdfurikunAppOpenAdBridge.onDestroy();
     	super.onDestroy();
 	}
@@ -166,30 +158,26 @@ public class AppActivity extends Cocos2dxActivity{
 	protected void onCreate(Bundle savedInstanceState) {
 		super.onCreate(savedInstanceState);
 		// サポートクラス インスタンス作成
-        mAdfurikunRewardBridge = new
-		AdfurikunRewardActivityBridge(this);
+    	mAdfurikunRewardBridge = new AdfurikunRewardActivityBridge(this);
 	}
 
     @Override
 	protected void onResume() {
 		super.onResume();
-		// onResume内でRewardActivityBridge onResumeメソッドを
-    	// 呼び出してください
+		// onResume内でRewardActivityBridge onResumeメソッドを呼び出してください
 		mAdfurikunRewardBridge.onResume();
 	}
 
 	@Override
 	protected void onPause() {
-		// onPause内でRewardActivityBridge onPauseメソッドを
-		// 呼び出してください
+		// onPause内でRewardActivityBridge onPauseメソッドを呼び出してください
     	mAdfurikunRewardBridge.onPause();
     	super.onPause();
 	}
 
 	@Override
 	protected void onDestroy() {
-		// onDestroy内でRewardActivityBridge onDestroyメソッドを
-    	// 呼び出してください
+		// onDestroy内でRewardActivityBridge onDestroyメソッドを呼び出してください
     	mAdfurikunRewardBridge.onDestroy();
     	super.onDestroy();
 	}
@@ -216,30 +204,26 @@ public class AppActivity extends Cocos2dxActivity{
 	protected void onCreate(Bundle savedInstanceState) {
 		super.onCreate(savedInstanceState);
 		// サポートクラス インスタンス作成
-        mAdfurikunInterstitialBridge = new
-		AdfurikunInterstitialActivityBridge(this);
+        mAdfurikunInterstitialBridge = new AdfurikunInterstitialActivityBridge(this);
 	}
 
     @Override
 	protected void onResume() {
 		super.onResume();
-		// onResume内でInterstitialActivityBridge onResumeメソッドを
-		// 呼び出してください
+		// onResume内でInterstitialActivityBridge onResumeメソッドを呼び出してください
 		mAdfurikunInterstitialBridge.onResume();
 	}
 
 	@Override
 	protected void onPause() {
-		// onPause内でInterstitialActivityBridge onPauseメソッドを
-		// 呼び出してください
+		// onPause内でInterstitialActivityBridge onPauseメソッドを呼び出してください
     	mAdfurikunInterstitialBridge.onPause();
     	super.onPause();
 	}
 
 	@Override
 	protected void onDestroy() {
-		// onDestroy内でRewardActivityBridge onDestroyメソッドを
-        // 呼び出してください
+		// onDestroy内でRewardActivityBridge onDestroyメソッドを呼び出してください
     	mAdfurikunInterstitialBridge.onDestroy();
     	super.onDestroy();
 	}
@@ -271,30 +255,26 @@ public class AppActivity extends Cocos2dxActivity{
 	protected void onCreate(Bundle savedInstanceState) {
 		super.onCreate(savedInstanceState);
 		// サポートクラス インスタンス作成
-        mAdfurikunNativeAdBridge = new
-		AdfurikunNativeAdActivityBridge(this);
+        mAdfurikunNativeAdBridge = new AdfurikunNativeAdActivityBridge(this);
 	}
 
     @Override
 	protected void onResume() {
 		super.onResume();
-		// onResume内でNativeAdActivityBridge onResumeメソッドを
-		// 呼び出してください
+		// onResume内でNativeAdActivityBridge onResumeメソッドを呼び出してください
 		mAdfurikunNativeAdBridge.onResume();
 	}
 
 	@Override
 	protected void onPause() {
-		// onPause内でNativeAdActivityBridge onPauseメソッドを
-		// 呼び出してください
+		// onPause内でNativeAdActivityBridge onPauseメソッドを呼び出してください
     	mAdfurikunNativeAdBridge.onPause();
     	super.onPause();
 	}
 
 	@Override
 	protected void onDestroy() {
-		// onDestroy内でNativeAdActivityBridge onDestroyメソッドを
-        // 呼び出してください
+		// onDestroy内でNativeAdActivityBridge onDestroyメソッドを呼び出してください
     	mAdfurikunNativeAdBridge.onDestroy();
     	super.onDestroy();
 	}
@@ -322,30 +302,26 @@ public class AppActivity extends Cocos2dxActivity{
 	protected void onCreate(Bundle savedInstanceState) {
 		super.onCreate(savedInstanceState);
 		// サポートクラス インスタンス作成
-        mAdfurikunRectangleBridge = new
-		AdfurikunRectangleActivityBridge(this);
+        mAdfurikunRectangleBridge = new AdfurikunRectangleActivityBridge(this);
 	}
 
     @Override
 	protected void onResume() {
 		super.onResume();
-		// onResume内でNativeAdActivityBridge onResumeメソッドを
-		// 呼び出してください
+		// onResume内でNativeAdActivityBridge onResumeメソッドを呼び出してください
 		mAdfurikunRectangleBridge.onResume();
 	}
 
 	@Override
 	protected void onPause() {
-		// onPause内でNativeAdActivityBridge onPauseメソッドを
-		// 呼び出してください
+		// onPause内でNativeAdActivityBridge onPauseメソッドを呼び出してください
     	mAdfurikunRectangleBridge.onPause();
     	super.onPause();
 	}
 
 	@Override
 	protected void onDestroy() {
-		// onDestroy内でNativeAdActivityBridge onDestroyメソッドを
-        // 呼び出してください
+		// onDestroy内でNativeAdActivityBridge onDestroyメソッドを呼び出してください
     	mAdfurikunRectangleBridge.onDestroy();
     	super.onDestroy();
 	}
@@ -373,30 +349,26 @@ public class AppActivity extends Cocos2dxActivity{
 	protected void onCreate(Bundle savedInstanceState) {
 		super.onCreate(savedInstanceState);
 		// サポートクラス インスタンス作成
-        mAdfurikunBannerBridge = new
-		AdfurikunBannerActivityBridge(this);
+        mAdfurikunBannerBridge = new AdfurikunBannerActivityBridge(this);
 	}
 
     @Override
 	protected void onResume() {
 		super.onResume();
-		// onResume内でNativeAdActivityBridge onResumeメソッドを
-		// 呼び出してください
+		// onResume内でNativeAdActivityBridge onResumeメソッドを呼び出してください
 		mAdfurikunBannerBridge.onResume();
 	}
 
 	@Override
 	protected void onPause() {
-		// onPause内でNativeAdActivityBridge onPauseメソッドを
-		// 呼び出してください
+		// onPause内でNativeAdActivityBridge onPauseメソッドを呼び出してください
     	mAdfurikunBannerBridge.onPause();
     	super.onPause();
 	}
 
 	@Override
 	protected void onDestroy() {
-		// onDestroy内でNativeAdActivityBridge onDestroyメソッドを
-        // 呼び出してください
+		// onDestroy内でNativeAdActivityBridge onDestroyメソッドを呼び出してください
     	mAdfurikunBannerBridge.onDestroy();
     	super.onDestroy();
 	}
@@ -426,9 +398,6 @@ public class AppActivity extends Cocos2dxActivity{
 public *;
 }
 -dontwarn jp.tjkapp.adfurikunsdk.moviereward.**
-
--keep class com.glossomads.** { *; }
--dontwarn android.webkit.**
 
 ## Support for Movie Reward Unity
 -keep interface com.unity3d.player.**
