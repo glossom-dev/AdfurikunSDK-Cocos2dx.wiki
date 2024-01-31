@@ -33,30 +33,12 @@
 * [[広告読み込みタイムアウト]]
 * [[フリークエンシーキャップ]]
 * iOS
-  * [[アドネットワークFyber導入方法]]
   * [iOS14以降の対応について](https://github.com/glossom-dev/AdfurikunSDK-iOS/wiki/iOS14以降の対応について)
   * [iOSアプリ申請時の注意点](https://github.com/glossom-dev/AdfurikunSDK-iOS/wiki/アプリ申請時の注意点)
-  * [[iOSトラブルシューティング]]
 * Android
   * [※ Android12対応について](https://github.com/glossom-dev/AdfurikunSDK-Android/wiki/Android12以上対応)
-  * [[64Kを超えるメソット数に達した時の設定]]
-  * [[Gradleビルド形式導入について]]
-  * [[Androidトラブルシューティング]]
 * [FAQ](https://support.adfurikun.jp/hc/ja)
 
 ### その他
-* [[静止画広告SDKから動画広告SDKへの移行について]]
-* [[3.0.0での変更点]]
-* [[3.3.0での変更点]]
-
-
-
-### その他
-  * [[adfurikunSDK_Cocos2dx_3.0.0での変更点]]
-  * [[旧SDK（adfurikunSDK_Cocos2dx）からアップデートする場合]]
-
-* [[フリークエンシーキャップ]]
-* [※【重要】iOS14対応について](https://github.com/glossom-dev/AdfurikunSDK-iOS/wiki/iOS14対応について)
-* [iOSアプリ申請時の注意点](https://github.com/glossom-dev/AdfurikunSDK-iOS/wiki/アプリ申請時の注意点)
-
-### [FAQ](https://support.adfurikun.jp/hc/ja)
+* [[adfurikunSDK_Cocos2dx_3.0.0での変更点]]
+* [[旧SDK（adfurikunSDK_Cocos2dx）からアップデートする場合]]
