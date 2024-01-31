@@ -25,7 +25,7 @@
 
 ### 広告SDKの追加実装
 * 広告共通設定クラス
-  * [[AdfurikunSdkクラスの説明]]
+  * [[ADFMovieOptionsクラスの説明]]
   * [[開発サポート機能]]
 * [[Privacy設定について]]
 
