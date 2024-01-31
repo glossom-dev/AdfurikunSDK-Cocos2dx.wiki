@@ -40,5 +40,4 @@
 * [FAQ](https://support.adfurikun.jp/hc/ja)
 
 ### その他
-* [[adfurikunSDK_Cocos2dx_3.0.0での変更点]]
 * [[旧SDK（adfurikunSDK_Cocos2dx）からアップデートする場合]]
