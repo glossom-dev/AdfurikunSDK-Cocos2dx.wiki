@@ -1,20 +1,14 @@
-### AdfurikunSDK Cocos2dx について
+### 更新履歴
 * [[更新履歴]]
-  * [※【重要】iOS14対応について](https://github.com/glossom-dev/AdfurikunSDK-iOS/wiki/iOS14対応について)
-  * [[adfurikunSDK_Cocos2dx_3.0.0での変更点]]
-  * [[旧SDK（adfurikunSDK_Cocos2dx）からアップデートする場合]]
-* 対応バージョン・要件
-  * [[Cocos2d-x]]
-  * [[iOS]]
-  * [[Android]]
 
-### SDKの組み込み
-* iOS
-  * [SDKの組み込み](./integrate_iOS)
-* Android
-  * [SDKの組み込み](./integrate_Android)
+### SDKの導入及び更新
+* [[対応バージョン・要件]]
+* [[サポートする広告種類]]
+* [[SDKの導入]]
+* [[SDKの更新]]
+* [[サンプルアプリのビルド]]
 
-### 広告SDKの実装
+### 広告フォーマット別の基本実装
 * アプリ起動時広告
   * [[アプリ起動時広告実装方法]]
   * [[アプリ起動時広告クラスの説明]]
@@ -35,8 +29,9 @@
   * [[開発サポート機能]]
 
 ### その他
-* [[サンプルアプリのビルド]]
-* [[AdfurikunSDKのアップデート]]
+  * [[adfurikunSDK_Cocos2dx_3.0.0での変更点]]
+  * [[旧SDK（adfurikunSDK_Cocos2dx）からアップデートする場合]]
+
 * [[フリークエンシーキャップ]]
 * [※【重要】iOS14対応について](https://github.com/glossom-dev/AdfurikunSDK-iOS/wiki/iOS14対応について)
 * [iOSアプリ申請時の注意点](https://github.com/glossom-dev/AdfurikunSDK-iOS/wiki/アプリ申請時の注意点)
