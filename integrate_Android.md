@@ -1,10 +1,14 @@
 ## SDK導入方法
 
+## 1. アドフリくん Cocos2dx SDKを管理画面からダウンロード
+[アドフリくん管理画面のダウンロードページ](https://adfurikun.jp/adfurikun/download)からCocos2dx SDKをダウンロードします。
+
+## 2. アドフリくん Android SDKを導入
 1. google-play-services_libを導入
 「google-play-services_lib」を導入していない場合は、build.gradleに記述を追加してください。<br>
 アドフリくん単体では「play-services-ads」のみで構いません。<br>
 
-2. (アドフリくん管理画面のダウンロードページ)[https://adfurikun.jp/adfurikun/download]からAndroid SDKをダウンロードします。<br>
+2. [アドフリくん管理画面のダウンロードページ](https://adfurikun.jp/adfurikun/download)から**Android SDK**をダウンロードします。<br>
 
 3. アプリのプロジェクトに「**libs**」フォルダがない場合は、作成してください。<br>
 上記の「**libs**」フォルダに「**2.でダウンロードしたAndroid SDKのlibsフォルダ**」の中身をコピーしてください。<br>
@@ -33,6 +37,7 @@ apply from: 'libs/adfurikunsdk-support-androidx.gradle'
 
 *詳細は、[Android版マニュアル](https://github.com/glossom-dev/AdfurikunSDK-Android/wiki)をご参考下さい。*
 
+## 3. 各広告タイプを導入
 
 ## アプリ起動時広告導入
 
@@ -345,7 +350,7 @@ public class AppActivity extends Cocos2dxActivity{
 }
 ```
 
-## ProGuardの設定
+## 4. ProGuardの設定
 
 1. ProGuardを有効にする場合 、以下の内容を**proguard-rules.pro**へ追記してください。<br>
 2. 各ADNWのProGuardの設定に関しては、各ADNWページを参照してください。
@@ -451,7 +456,7 @@ Android OS 9以上より、http通信についてはsecurity許可が必要に�
   </network-security-config>
 ```
 
-## app/build.gradleの設定
+## 5. app/build.gradleの設定
 
 　<span style="color:red;">＊1.13.0以降、64Kを超えるメソッド数に達して、ビルドエラーが発生した場合は、app/build.gradleにて、以下のような設定の追加が必要となります。</span>
 
@@ -473,7 +478,7 @@ dependencies {
     compile 'com.android.support:multidex:1.0.1'
 }
 ```
-## Applicationクラスの設定
+## 6. Applicationクラスの設定
 
 　<span style="color:red;">＊1.13.0以降、64Kを超えるメソッド数に達して、アプリのminsdkversionが21未満の場合は、Applicationクラスに以下のような設定の追加が必要となります。</span>
 
