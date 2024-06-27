@@ -39,6 +39,9 @@ log引数に渡す文字列は以下の例をご参考ください。
     // 動画再生ボタン
     void HelloAdfurikunReward::play(cocos2d::CCObject* pSender) {
         Adfurikun::ADFEventSender::sendApplicationLog("click_cm_popup", appId);
+        if(Adfurikun::ADFMovieReward::isPrepared(appId)) {
+            Adfurikun::ADFMovieReward::play(appId);
+        }
     }
 ```
 
