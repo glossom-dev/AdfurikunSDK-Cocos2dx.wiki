@@ -37,6 +37,7 @@
   * [iOSアプリ申請時の注意点](https://github.com/glossom-dev/AdfurikunSDK-iOS/wiki/アプリ申請時の注意点)
 * Android
   * [※ Android12対応について](https://github.com/glossom-dev/AdfurikunSDK-Android/wiki/Android12以上対応)
+  * [※ Android14対応について](https://github.com/glossom-dev/AdfurikunSDK-Android/wiki/Android14以上対応)
 * [FAQ](https://support.adfurikun.jp/hc/ja)
 
 ### その他
