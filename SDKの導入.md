@@ -1,7 +1,7 @@
 # SDKの導入
 
-[アドフリくん管理画面のダウンロードページ](https://adfurikun.jp/adfurikun/download)からCocos2dx SDKをダウンロードします。<br>
-ダウンロードした後、下記の手順通りにiOS, Android それぞれの導入手順を実施します。
+[アドフリくん管理画面のダウンロードページ](https://adfurikun.jp/adfurikun/download)から Cocos2dx SDK (`adfurikunSDK_Cocos2dx_moviereward_{バージョン番号}.zip`)をダウンロードしてください。<br>
+ダウンロードした後、下記の通りにiOS, Android それぞれの導入手順を実施します。
 
 ## iOS
 
@@ -56,54 +56,65 @@ iOSマニュアルの<a href="https://github.com/gree-glossom/gls-adfurikunsdk-i
 
 ## Android
 
-### 1. アドフリくん Android SDKを導入
-1. [アドフリくん管理画面のダウンロードページ](https://adfurikun.jp/adfurikun/download)から**Android SDK**をダウンロードします。<br>
+### 1. アドフリくん Cocos2dx SDK を導入
 
-2. アプリのプロジェクトに「**libs**」フォルダがない場合は、作成してください。<br>
-上記の「**libs**」フォルダに「**2.でダウンロードしたAndroid SDKのlibsフォルダ**」の中身をコピーしてください。<br>
+- [アドフリくん管理画面のダウンロードページ](https://adfurikun.jp/adfurikun/download)からダウンロードした<br>
+  Cocos2dx SDK(`adfurikunSDK_Cocos2dx_moviereward_{バージョン番号}.zip`)を展開してください。
+- 展開後、使用するCocos2d-xのバージョンに応じて、下記の通りに導入手順を実施してください。
 
-3. build.gradle (Module: app)に以下を追記してください。<br>
-SDKの導入
-*x.y.zとxxxxは実際のバージョンへ書き替えてください*
+#### バージョン2系(2.x.x)の場合
+
+- 展開したフォルダ内の`AdfurikunSampleCocos2dx/Classes/v2/adfurikun`フォルダを、<br>
+  アプリのプロジェクトの`Classes`フォルダ内にコピーしてください。
+- 展開したフォルダ内の`AdfurikunSampleCocos2dx/proj.android-studio_v2/app/src/jp`フォルダを、<br>
+  アプリのプロジェクトの`src`フォルダ内にコピーしてください。
+
+#### バージョン3系(3.x.x)の場合
+
+- 展開したフォルダ内の`AdfurikunSampleCocos2dx/Classes/v3/adfurikun`フォルダを、<br>
+  アプリのプロジェクトの`Classes`フォルダ内にコピーしてください。
+- 展開したフォルダ内の`AdfurikunSampleCocos2dx/proj.android-studio_v3/app/src/jp`フォルダを、<br>
+  アプリのプロジェクトの`src`フォルダ内にコピーしてください。
+
+### 2. アドフリくん Android SDK を導入
+
+Android マニュアルの[アドフリくんSDKの導入](https://github.com/glossom-dev/AdfurikunSDK-Android/wiki/アドフリくんSDKの導入)のページの<br>
+「1. 事前準備」〜「4. AdMob関連の設定」までを実施してください。
+
+### 3. 各広告タイプの導入
+
+導入する広告タイプに応じて、以下の手順を実施してください。
+
+<details>
+    <summary><u><b>アプリ起動時広告</b></u></summary>
+    <br>
+
+アプリのプロジェクトの`app/src/jni/Android.mk`の`LOCAL_SRC_FILES`に、<br>
+「1. アドフリくん Cocos2dx SDK を導入」でプロジェクトに追加した下記のファイルのパスを追記してください。
+- Cocos2dxのバージョンが3.x.xの場合
+  - `../../../Classes/v3/ADFMovieReward.cpp`
+  - `../../../Classes/v3/jp_tjkapp_adfurikun_appopenad_cocos2dx_AdfurikunAppOpenAdActivityBridge.cpp`
+- Cocos2dxのバージョンが2.x.xの場合
+  - `../../../Classes/v2/ADFMovieReward.cpp`
+  - `../../../Classes/v2/jp_tjkapp_adfurikun_appopenad_cocos2dx_AdfurikunAppOpenAdActivityBridge.cpp`
+
+バージョンが3.x.xの場合の例
 ```
-//　設定箇所root/app/build.gradle
-dependencies {
-    implementation files('libs/adfurikunMovieRewardSDK-x.y.z.aar')
-}
+LOCAL_SRC_FILES := （省略） \
+                   （省略） \
+                   （省略） \
+                   ../../../Classes/v3/adfurikun/ADFMovieReward.cpp \
+                   ../../../Classes/v3/adfurikun/jp_tjkapp_adfurikun_appopenad_cocos2dx_AdfurikunAppOpenAdActivityBridge.cpp
 ```
-
-4. Adnetworkの導入
-```
-//　設定箇所root/app/build.gradle
-apply from: 'libs/adfurikunsdk-adnw-maven.gradle'
-```
-
-5. Support Libraryの導入
-```
-//　設定箇所root/app/build.gradle
-apply from: 'libs/adfurikunsdk-support-androidx.gradle'
-```
-
-*詳細は、[Android版マニュアル](https://github.com/glossom-dev/AdfurikunSDK-Android/wiki)をご参考下さい。*
-
-### 2. 各広告タイプを導入
-
-#### アプリ起動時広告導入
-
-1. 使用しているCocos2dxのバージョンが3.x.xの場合は、サンプルに同梱している「**Classes/v3/adfurikun**」フォルダを、アプリのプロジェクトの「 **Classes**」にコピーしてください。<br>
-Cocos2dxのバージョンが2.x.xの場合は、サンプルに同梱している「**Classes/v2/adfurikun**」フォルダを、アプリのプロジェクトの「 **Classes**」にコピーしてください。<br>
-
-2. 同様に、「**/AdfurikunSampleCocos2dx/proj.android-studio_v3/app/src/jp**」フォルダをアプリのプロジェクトの「**src**」にコピーしてください。<br>
-3. アプリのプロジェクトの「**src/jni/Android.mk**」ファイルに「**ADFMovieReward.cpp**」と「**jp_tjkapp_adfurikun_appopenad_cocos2dx_AdfurikunAppOpenAdActivityBridge.cpp**」を追加します。
 
 ![Android Studio](images/setting/android/1-1-1.png)
 
-##### アプリ起動時広告 ライフサイクル
+#### アプリ起動時広告 ライフサイクル
 
-追加したアプリ起動時SDKのサポートクラスは、Activityのライフサイクルに合わせる必要があります。<br>
-アプリで使用するActivityに、サポートクラスのライフサイクルメソッドを記述して下さい。
+`AdfurikunAppOpenAdActivityBridge`クラスは、Activityのライフサイクルに連動させる必要があります。<br>
+アプリで使用するActivityのライフサイクルメソッドに、`AdfurikunAppOpenAdActivityBridge`のライフサイクルメソッドを記述して下さい。
 
-```java
+```cpp
 public class AppActivity extends Cocos2dxActivity{
 	AdfurikunAppOpenAdActivityBridge mAdfurikunAppOpenAdBridge;
 
@@ -136,21 +147,36 @@ public class AppActivity extends Cocos2dxActivity{
 	}
 }
 ```
+</details>
 
-#### リワード広告導入
+<details>
+    <summary><u><b>リワード広告</b></u></summary>
+    <br>
 
-1. 使用しているCocos2dxのバージョンが3.x.xの場合は、サンプルに同梱している「**Classes/v3/adfurikun**」フォルダを、アプリのプロジェクトの「 **Classes**」にコピーしてください。<br>
-Cocos2dxのバージョンが2.x.xの場合は、サンプルに同梱している「**Classes/v2/adfurikun**」フォルダを、アプリのプロジェクトの「 **Classes**」にコピーしてください。<br>
+アプリのプロジェクトの`app/src/jni/Android.mk`の`LOCAL_SRC_FILES`に、<br>
+「1. アドフリくん Cocos2dx SDK を導入」でプロジェクトに追加した下記のファイルのパスを追記してください。
+- Cocos2dxのバージョンが3.x.xの場合
+  - `../../../Classes/v3/ADFMovieReward.cpp`
+  - `../../../Classes/v3/jp_tjkapp_adfurikun_moviereward_cocos2dx_AdfurikunRewardActivityBridge.cpp`
+- Cocos2dxのバージョンが2.x.xの場合
+  - `../../../Classes/v2/ADFMovieReward.cpp`
+  - `../../../Classes/v2/jp_tjkapp_adfurikun_moviereward_cocos2dx_AdfurikunRewardActivityBridge.cpp`
 
-2. 同様に、「**/AdfurikunSampleCocos2dx/proj.android-studio_v3/app/src/jp**」フォルダをアプリのプロジェクトの「**src**」にコピーしてください。<br>
-3. アプリのプロジェクトの「**src/jni/Android.mk**」ファイルに「**ADFMovieReward.cpp**」と「**jp_tjkapp_adfurikun_moviereward_cocos2dx_AdfurikunRewardActivityBridge.cpp**」を追加します。
+バージョンが3.x.xの場合の例
+```
+LOCAL_SRC_FILES := （省略） \
+                   （省略） \
+                   （省略） \
+                   ../../../Classes/v3/adfurikun/ADFMovieReward.cpp \
+                   ../../../Classes/v3/adfurikun/jp_tjkapp_adfurikun_moviereward_cocos2dx_AdfurikunRewardActivityBridge.cpp
+```
 
-##### リワード広告 ライフサイクル
+#### リワード広告 ライフサイクル
 
-追加した動画リワードSDKのサポートクラスは、Activityのライフサイクルに合わせる必要があります。<br>
-アプリで使用するActivityに、サポートクラスのライフサイクルメソッドを記述して下さい。
+`AdfurikunRewardActivityBridge`クラスは、Activityのライフサイクルに連動させる必要があります。<br>
+アプリで使用するActivityのライフサイクルメソッドに、`AdfurikunRewardActivityBridge`のライフサイクルメソッドを記述して下さい。
 
-```java
+```cpp
 public class AppActivity extends Cocos2dxActivity{
 	AdfurikunRewardActivityBridge mAdfurikunRewardBridge;
 
@@ -184,18 +210,36 @@ public class AppActivity extends Cocos2dxActivity{
 }
 ```
 
-#### インタースティシャル広告導入
+</details>
 
-1. サンプルに同梱している「**Classes/adfurikun**」フォルダを、アプリのプロジェクトの「 **Classes**」にコピーしてください。<br>
-2. 同様に、「**/AdfurikunSampleCocos2dx/proj.android-studio_v3/app/src/jp**」フォルダをアプリのプロジェクトの「**src**」にコピーしてください。<br>
-3. アプリのプロジェクトの「**src/jni/Android.mk**」ファイルに「**ADFMovieReward.cpp**」と「**jp_tjkapp_adfurikun_interstitial_cocos2dx_AdfurikunInterstitialActivityBridge.cpp**」を追加します。
+<details>
+    <summary><u><b>インタースティシャル広告</b></u></summary>
+    <br>
 
-##### インタースティシャル広告 ライフサイクル
+アプリのプロジェクトの`app/src/jni/Android.mk`の`LOCAL_SRC_FILES`に、<br>
+「1. アドフリくん Cocos2dx SDK を導入」でプロジェクトに追加した下記のファイルのパスを追記してください。
+- Cocos2dxのバージョンが3.x.xの場合
+  - `../../../Classes/v3/ADFMovieReward.cpp`
+  - `../../../Classes/v3/jp_tjkapp_adfurikun_interstitial_cocos2dx_AdfurikunInterstitialActivityBridge.cpp`
+- Cocos2dxのバージョンが2.x.xの場合
+  - `../../../Classes/v2/ADFMovieReward.cpp`
+  - `../../../Classes/v2/jp_tjkapp_adfurikun_interstitial_cocos2dx_AdfurikunInterstitialActivityBridge.cpp`
 
-追加した動画リワードSDKのサポートクラスは、Activityのライフサイクルに合わせる必要があります。<br>
-アプリで使用するActivityに、サポートクラスのライフサイクルメソッドを記述して下さい。
+バージョンが3.x.xの場合の例
+```
+LOCAL_SRC_FILES := （省略） \
+                   （省略） \
+                   （省略） \
+                   ../../../Classes/v3/adfurikun/ADFMovieReward.cpp \
+                   ../../../Classes/v3/adfurikun/jp_tjkapp_adfurikun_interstitial_cocos2dx_AdfurikunInterstitialActivityBridge.cpp
+```
 
-```java
+#### インタースティシャル広告 ライフサイクル
+
+`AdfurikunInterstitialActivityBridge`クラスは、Activityのライフサイクルに連動させる必要があります。<br>
+アプリで使用するActivityのライフサイクルメソッドに、`AdfurikunInterstitialActivityBridge`のライフサイクルメソッドを記述して下さい。
+
+```cpp
 
 public class AppActivity extends Cocos2dxActivity{
 	AdfurikunInterstitialActivityBridge mAdfurikunInterstitialBridge;
@@ -234,19 +278,36 @@ public class AppActivity extends Cocos2dxActivity{
 詳しくは、下記サイトでご確認ください。<br>
 アプリ、サードパーティー 広告、または端末の機能の妨害 (https://play.google.com/intl/ja/about/monetization-ads/ads/)</span>
 
-#### ネイティブ広告導入
-<span style="color:red;">・ネイティブ広告のサポート対象はAndroid OS 4.0 (API Level 14) 以上となります<br></span>
+</details>
 
-1. サンプルに同梱している「**Classes/adfurikun**」フォルダを、アプリのプロジェクトの「 **Classes**」にコピーしてください。<br>
-2. 同様に、「**/AdfurikunSampleCocos2dx/proj.android-studio_v3/app/src/jp**」フォルダをアプリのプロジェクトの「**src**」にコピーしてください。<br>
-3. アプリのプロジェクトの「**src/jni/Android.mk**」ファイルに「**ADFMovieReward.cpp**」と「**jp_tjkapp_adfurikun_nativead_cocos2dx_AdfurikunNativeAdActivityBridge.cpp**」を追加します。
+<details>
+    <summary><u><b>ネイティブ広告</b></u></summary>
+    <br>
 
-##### ネイティブ広告 ライフサイクル
+アプリのプロジェクトの`app/src/jni/Android.mk`の`LOCAL_SRC_FILES`に、<br>
+「1. アドフリくん Cocos2dx SDK を導入」でプロジェクトに追加した下記のファイルのパスを追記してください。
+- Cocos2dxのバージョンが3.x.xの場合
+  - `../../../Classes/v3/ADFMovieReward.cpp`
+  - `../../../Classes/v3/jp_tjkapp_adfurikun_nativead_cocos2dx_AdfurikunNativeAdActivityBridge.cpp`
+- Cocos2dxのバージョンが2.x.xの場合
+  - `../../../Classes/v2/ADFMovieReward.cpp`
+  - `../../../Classes/v2/jp_tjkapp_adfurikun_nativead_cocos2dx_AdfurikunNativeAdActivityBridge.cpp`
 
-追加した動画リワードSDKのサポートクラスは、Activityのライフサイクルに合わせる必要があります。<br>
-アプリで使用するActivityに、サポートクラスのライフサイクルメソッドを記述して下さい。
+バージョンが3.x.xの場合の例
+```
+LOCAL_SRC_FILES := （省略） \
+                   （省略） \
+                   （省略） \
+                   ../../../Classes/v3/adfurikun/ADFMovieReward.cpp \
+                   ../../../Classes/v3/adfurikun/jp_tjkapp_adfurikun_nativead_cocos2dx_AdfurikunNativeAdActivityBridge.cpp
+```
 
-```java
+#### ネイティブ広告 ライフサイクル
+
+`AdfurikunNativeAdActivityBridge`クラスは、Activityのライフサイクルに連動させる必要があります。<br>
+アプリで使用するActivityのライフサイクルメソッドに、`AdfurikunNativeAdActivityBridge`のライフサイクルメソッドを記述して下さい。
+
+```cpp
 
 public class AppActivity extends Cocos2dxActivity{
 	AdfurikunNativeAdActivityBridge mAdfurikunNativeAdBridge;
@@ -281,19 +342,36 @@ public class AppActivity extends Cocos2dxActivity{
 }
 ```
 
-#### レクタングル広告
-<span style="color:red;">・レクタングルのサポート対象はAndroid OS 4.0 (API Level 14) 以上となります<br></span>
+</details>
 
-1. サンプルに同梱している「**Classes/adfurikun**」フォルダを、アプリのプロジェクトの「 **Classes**」にコピーしてください。<br>
-2. 同様に、「**/AdfurikunSampleCocos2dx/proj.android-studio_v3/app/src/jp**」フォルダをアプリのプロジェクトの「**src**」にコピーしてください。<br>
-3. アプリのプロジェクトの「**src/jni/Android.mk**」ファイルに「**ADFMovieReward.cpp**」と「**jp_tjkapp_adfurikun_rectangle_cocos2dx_AdfurikunRectangleActivityBridge.cpp**」を追加します。
+<details>
+    <summary><u><b>レクタングル広告</b></u></summary>
+    <br>
 
-##### レクタングル広告 ライフサイクル
+アプリのプロジェクトの`app/src/jni/Android.mk`の`LOCAL_SRC_FILES`に、<br>
+「1. アドフリくん Cocos2dx SDK を導入」でプロジェクトに追加した下記のファイルのパスを追記してください。
+- Cocos2dxのバージョンが3.x.xの場合
+  - `../../../Classes/v3/ADFMovieReward.cpp`
+  - `../../../Classes/v3/jp_tjkapp_adfurikun_rectangle_cocos2dx_AdfurikunRectangleActivityBridge.cpp`
+- Cocos2dxのバージョンが2.x.xの場合
+  - `../../../Classes/v2/ADFMovieReward.cpp`
+  - `../../../Classes/v2/jp_tjkapp_adfurikun_rectangle_cocos2dx_AdfurikunRectangleActivityBridge.cpp`
 
-追加した動画リワードSDKのサポートクラスは、Activityのライフサイクルに合わせる必要があります。<br>
-アプリで使用するActivityに、サポートクラスのライフサイクルメソッドを記述して下さい。
+バージョンが3.x.xの場合の例
+```
+LOCAL_SRC_FILES := （省略） \
+                   （省略） \
+                   （省略） \
+                   ../../../Classes/v3/adfurikun/ADFMovieReward.cpp \
+                   ../../../Classes/v3/adfurikun/jp_tjkapp_adfurikun_rectangle_cocos2dx_AdfurikunRectangleActivityBridge.cpp
+```
 
-```java
+#### レクタングル広告 ライフサイクル
+
+`AdfurikunRectangleActivityBridge`クラスは、Activityのライフサイクルに連動させる必要があります。<br>
+アプリで使用するActivityのライフサイクルメソッドに、`AdfurikunRectangleActivityBridge`のライフサイクルメソッドを記述して下さい。
+
+```cpp
 
 public class AppActivity extends Cocos2dxActivity{
 	AdfurikunRectangleActivityBridge mAdfurikunRectangleBridge;
@@ -328,19 +406,36 @@ public class AppActivity extends Cocos2dxActivity{
 }
 ```
 
-#### バナー広告
-<span style="color:red;">・バナーのサポート対象はAndroid OS 4.0 (API Level 14) 以上となります<br></span>
+</details>
 
-1. サンプルに同梱している「**Classes/adfurikun**」フォルダを、アプリのプロジェクトの「 **Classes**」にコピーしてください。<br>
-2. 同様に、「**/AdfurikunSampleCocos2dx/proj.android-studio_v3/app/src/jp**」フォルダをアプリのプロジェクトの「**src**」にコピーしてください。<br>
-3. アプリのプロジェクトの「**src/jni/Android.mk**」ファイルに「**ADFMovieReward.cpp**」と「**jp_tjkapp_adfurikun_banner_cocos2dx_AdfurikunBannerActivityBridge.cpp**」を追加します。
+<details>
+    <summary><u><b>バナー広告</b></u></summary>
+    <br>
+
+アプリのプロジェクトの`app/src/jni/Android.mk`の`LOCAL_SRC_FILES`に、<br>
+「1. アドフリくん Cocos2dx SDK を導入」でプロジェクトに追加した下記のファイルのパスを追記してください。
+- Cocos2dxのバージョンが3.x.xの場合
+  - `../../../Classes/v3/ADFMovieReward.cpp`
+  - `../../../Classes/v3/jp_tjkapp_adfurikun_banner_cocos2dx_AdfurikunBannerActivityBridge.cpp`
+- Cocos2dxのバージョンが2.x.xの場合
+  - `../../../Classes/v2/ADFMovieReward.cpp`
+  - `../../../Classes/v2/jp_tjkapp_adfurikun_banner_cocos2dx_AdfurikunBannerActivityBridge.cpp`
+
+バージョンが3.x.xの場合の例
+```
+LOCAL_SRC_FILES := （省略） \
+                   （省略） \
+                   （省略） \
+                   ../../../Classes/v3/adfurikun/ADFMovieReward.cpp \
+                   ../../../Classes/v3/adfurikun/jp_tjkapp_adfurikun_banner_cocos2dx_AdfurikunBannerActivityBridge.cpp
+```
 
 ##### バナー広告 ライフサイクル
 
-追加した動画リワードSDKのサポートクラスは、Activityのライフサイクルに合わせる必要があります。<br>
-アプリで使用するActivityに、サポートクラスのライフサイクルメソッドを記述して下さい。
+`AdfurikunBannerActivityBridge`クラスは、Activityのライフサイクルに連動させる必要があります。<br>
+アプリで使用するActivityのライフサイクルメソッドに、`AdfurikunBannerActivityBridge`のライフサイクルメソッドを記述して下さい。
 
-```java
+```cpp
 
 public class AppActivity extends Cocos2dxActivity{
 	AdfurikunBannerActivityBridge mAdfurikunBannerBridge;
@@ -375,13 +470,16 @@ public class AppActivity extends Cocos2dxActivity{
 }
 ```
 
-### 3. ProGuardの設定
+</details>
 
-1. ProGuardを有効にする場合 、以下の内容を**proguard-rules.pro**へ追記してください。<br>
-2. 各ADNWのProGuardの設定に関しては、各ADNWページを参照してください。
+### 4. ProGuardの設定
 
-```gradle
+ProGuardを有効にする場合、以下の内容を**proguard-rules.pro**へ追記してください。<br>
 
+<details>
+<summary><u><b>ProGuard内容</b></u></summary>
+
+```
 # <-- Cocos2dx -->
 -keep class org.cocos2dx.lib.** { *; }
 -keep class com.chukong.cocosplay.** { *; }
@@ -391,7 +489,6 @@ public class AppActivity extends Cocos2dxActivity{
 -keep class jp.tjkapp.adfurikun.moviereward.cocos2dx.** { *; }
 
 # <!-- 動画SDK ProGuard設定 ->
-
 # MovieReward
 -keep interface jp.tjkapp.adfurikunsdk.moviereward.**
 -keep class jp.tjkapp.adfurikunsdk.moviereward.** {
@@ -404,64 +501,55 @@ public *;
 -keep class com.unity3d.player.**
 -dontwarn com.unity3d.player.**
 -dontnote
+
+## Applovin
+-keep interface com.applovin.sdk.**
+-keep class com.applovin.** { *; }
+-dontwarn com.applovin.**
+
+## Maio
+-keep class jp.maio.** { *; }
+-keep interface jp.maio.** { *; }
+-dontwarn jp.maio.**
+
+##Five
+-keep class com.five_corp.ad.** { *; }
+
+## Afio
+-keep class com.amoad.** { *; }
+-keep interface com.amoad.** { *; }
+-dontwarn com.amoad.**
+
+# AdMob
+-keep class com.google.ads.** { *; }
+-keep class com.google.android.gms.ads.** { *; }
+
+# Google Android Advertising ID
+-keep class com.google.android.gms.internal.** { *; }
+-keep class com.google.android.gms.common.GooglePlayServicesUtil { *; }
+-keep class com.google.android.gms.ads.identifier.AdvertisingIdClient { *; }
+-keep class com.google.android.gms.ads.identifier.AdvertisingIdClient$Info { *; }
+-dontwarn com.google.android.gms.ads.identifier.**
+
+# Pangle
+-keep class com.bytedance.sdk.** { *; }
+-keep class com.pgl.sys.ces.* {*;}
 ```
 
-### 4. AndroidManifest.xml設定
+</details>
 
-AndroidManifest.xmlにて、以下のように設定が必須となります。
+### 5. HTTP通信を行うためのセキュリティ許可
 
-**■permission**<br>
-
-<span style="color:red;">＊1.8.1より前のバージョンのマニュアルに記載してある"WRITE_EXTERNAL_STORAGE"は不要のため、必須パーミッションから削除しました</span>
-
-```xml
-<!-- 広告取得の為にインターネットアクセス -->
-<uses-permission android:name="android.permission.INTERNET"/>
-<!-- ネットワーク接続判定 -->
-<uses-permission android:name="android.permission.ACCESS_NETWORK_STATE" />
-```
-
-**■Activity**<br>
-
-<span style="color:red;">＊2.17.0以前と2.18.0以降でGlossomAdsFullScreenのパッケージ名が変更されております。</span>
-
-2.17.0以前
-```xml
-<activity android:name="com.glossomads.View.GlossomAdsFullScreen"
-          android:configChanges="keyboardHidden|orientation|screenSize"
-          android:theme="@android:style/Theme.Black.NoTitleBar.Fullscreen" />
-```
-
-2.18.0以降
-```xml
-<activity android:name="com.glossomads.sdk.GlossomAdsFullScreen"
-          android:configChanges="keyboardHidden|orientation|screenSize"
-          android:hardwareAccelerated="true"
-          android:theme="@android:style/Theme.Black.NoTitleBar.Fullscreen" />
-<activity android:name="com.glossomads.sdk.GlossomBillboardAdActivity"
-          android:configChanges="keyboardHidden|orientation|screenSize|smallestScreenSize"
-          android:hardwareAccelerated="true"
-          android:theme="@android:style/Theme.Translucent.NoTitleBar.Fullscreen"/>
-```
-
-3.0.0以降
-```xml
-AAR内で定義されていますので、実行時にマージされて有効になります。
-```
-
-<span style="color:red;">※重要 : バージョン2.5から必須</span>
-
-各アドネットワーク導入の際に必要なAndroidManifestの設定は各アドネットワークのページに記載しておりますので、そちらをご確認ください。<br>
-
-**■networkSecurityConfig**<br>
-Android OS 9以上より、http通信についてはsecurity許可が必要になりましたので、下記のように追加する必要があります。
+Android OS 9以降では、HTTP通信を行うためにセキュリティ許可が必要です。<br>
+`AndroidManifest.xml`にて、以下の設定を追加してください。
 ```xml
  <application
       android:networkSecurityConfig="@xml/network_security_config"
       ... >
 ```
 
-「**res/xml**」のフォルダに「**network_security_config.xml**」を追加する必要があります。
+また、アプリの`app/res/xml`フォルダに`network_security_config.xml`ファイルを作成し、<br>
+以下の内容をコピー&ペーストしてください。
 ```xml
   <?xml version="1.0" encoding="utf-8"?>
   <network-security-config>
@@ -478,41 +566,19 @@ Android OS 9以上より、http通信についてはsecurity許可が必要に�
   </network-security-config>
 ```
 
-### 5. app/build.gradleの設定
+### 付録
 
-　<span style="color:red;">＊1.13.0以降、64Kを超えるメソッド数に達して、ビルドエラーが発生した場合は、app/build.gradleにて、以下のような設定の追加が必要となります。</span>
+#### A. 64Kを超えるメソッド数に逹した時の設定 <a id="appendix-A"></a>
 
-**■defaultConfig**<br>
-  `multiDexEnabled true` を下記のように追加します。<br>
+アドフリくんSDKはバージョン1.13.0以降、メソッドの総数が65536を超えました。<br>
+アプリの`minSdkVersion`が20以下に設定されている場合、multidexサポートライブラリが必要になります。<br>
+詳しくは[Android公式ドキュメント](https://developer.android.com/studio/build/multidex?hl=ja#about)をご参考にしてください。
 
-```xml
-defaultConfig {
-    // ~省略~
-    multiDexEnabled true
-}
-```
-**■dependencies** <br>
-`compile 'com.android.support:multidex:1.0.1'` を下記のように追加します。<br>
+#### B. minSdkVersion / compileSdkVersionの設定 <a id="appendix-B"></a>
 
-```xml
-dependencies {
-    // ~省略~
-    compile 'com.android.support:multidex:1.0.1'
-}
-```
-### 6. Applicationクラスの設定
+- `minSdkVersion`(または`minSdk`)は、アプリがサポートする最小限のAndroid OSバージョンを指定します。<br>
+  詳しくは[Android公式ドキュメント](https://developer.android.com/studio/publish/versioning?hl=ja#minsdkversion)をご参考にしてください。
 
-　<span style="color:red;">＊1.13.0以降、64Kを超えるメソッド数に達して、アプリのminsdkversionが21未満の場合は、Applicationクラスに以下のような設定の追加が必要となります。</span>
-
-**■MultiDexApplication** <br>
-Applicationクラスに`MultiDexApplication`を継承して、`MultiDex.install(this)`処理を下記のように追加します。
-```xml
-public class Application extends MultiDexApplication {
-    @Override
-    protected void attachBaseContext(Context base) {
-        MultiDex.install(this);
-        super.attachBaseContext(base);
-    }
-    // ~省略~
-}
-```
+- `compileSdkVersion`(または`compileSdk`)は、<br>
+  アプリのコンパイル時に使用するAndroid SDKのバージョンを指定します。<br>
+  通常は最新バージョンを使用することが推奨されます。

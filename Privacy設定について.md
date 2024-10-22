@@ -46,7 +46,7 @@ static void setHasUserConsent(bool hasUserConsent)
 
 **ADFMovieOptions**　Classには下記のプロパティがあり、ユーザが13歳未満かを設定することができます。
 
-```c#
+```cpp
 static void isChildDirected(bool childDirected)
 ```
 
@@ -81,7 +81,7 @@ static void isChildDirected(bool childDirected)
 
 **ADFMovieOptions**　Classには下記のプロパティがあり、ユーザが13歳未満の子供向けに作られているアプリかを設定することができます。
 
-```c#
+```cpp
 static void setGoogleFamiliesPolicy(bool isGoogleFamiliesPolicy)
 ```
 

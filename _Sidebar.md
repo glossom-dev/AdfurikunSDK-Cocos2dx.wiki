@@ -19,9 +19,10 @@
   * [[インフィード広告実装方法]]
   * [[インフィード広告クラスの説明]]
   * [[インフィード広告実装のベストプラクティス]]
-* アプリ起動時広告
+* アプリ起動時広告
   * [[アプリ起動時広告実装方法]]
   * [[アプリ起動時広告クラスの説明]]
+* [[ベストプラクティス]]
 
 ### 広告SDKの追加実装
 * 広告共通設定クラス
@@ -30,14 +31,15 @@
 * [[Privacy設定について]]
 
 ### よくある質問
-* [[広告読み込みタイムアウト]]
 * [[フリークエンシーキャップ]]
 * iOS
   * [iOS14以降の対応について](https://github.com/glossom-dev/AdfurikunSDK-iOS/wiki/iOS14以降の対応について)
   * [iOSアプリ申請時の注意点](https://github.com/glossom-dev/AdfurikunSDK-iOS/wiki/アプリ申請時の注意点)
 * Android
   * [※ Android12対応について](https://github.com/glossom-dev/AdfurikunSDK-Android/wiki/Android12以上対応)
+  * [※ Android14対応について](https://github.com/glossom-dev/AdfurikunSDK-Android/wiki/Android14以上対応)
 * [FAQ](https://support.adfurikun.jp/hc/ja)
 
 ### その他
+* [[エラーコードリファレンス]]
 * [[旧SDK（adfurikunSDK_Cocos2dx）からアップデートする場合]]
