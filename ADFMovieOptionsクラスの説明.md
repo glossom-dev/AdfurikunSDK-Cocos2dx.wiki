@@ -74,3 +74,5 @@ static void applicationIsForChild(void)
 停止されるアドネットワーク | 
 :--- | 
 AppLovin | 
+
+※ iOSのみ対応しています。Androidも今後対応予定です。
