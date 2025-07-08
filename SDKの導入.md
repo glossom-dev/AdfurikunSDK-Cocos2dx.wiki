@@ -484,23 +484,21 @@ ProGuardを有効にする場合、以下の内容を**proguard-rules.pro**へ�
 -keep class org.cocos2dx.lib.** { *; }
 -keep class com.chukong.cocosplay.** { *; }
 -keep class org.cocos2dx.cpp.AppActivity { *; }
--keep class jp.tjkapp.adfurikun.movieinterstitial.cocos2dx.** { *; }
--keep class jp.tjkapp.adfurikun.movienative.cocos2dx.** { *; }
--keep class jp.tjkapp.adfurikun.moviereward.cocos2dx.** { *; }
+-keep class jp.tjkapp.adfurikun.** { *; }
 
-# <!-- 動画SDK ProGuard設定 ->
-# MovieReward
+# <!-- 動画リワード ProGuard設定 ->
+# Support for Adfurikun Movie Reward
 -keep interface jp.tjkapp.adfurikunsdk.moviereward.**
 -keep class jp.tjkapp.adfurikunsdk.moviereward.** {
-public *;
+	public *;
 }
 -dontwarn jp.tjkapp.adfurikunsdk.moviereward.**
+-dontwarn android.webkit.**
 
-## Support for Movie Reward Unity
+## Support for Adfurikun Movie Reward Unity
 -keep interface com.unity3d.player.**
 -keep class com.unity3d.player.**
 -dontwarn com.unity3d.player.**
--dontnote
 
 ## Applovin
 -keep interface com.applovin.sdk.**

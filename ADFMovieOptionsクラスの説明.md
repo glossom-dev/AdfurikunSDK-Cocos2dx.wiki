@@ -75,4 +75,3 @@ static void applicationIsForChild(void)
 :--- | 
 AppLovin | 
 
-※ iOSのみ対応しています。Androidも今後対応予定です。

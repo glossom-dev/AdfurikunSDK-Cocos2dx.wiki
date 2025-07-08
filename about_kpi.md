@@ -4,14 +4,11 @@
 
 ## Method説明
 ```cpp
-ADFEventSender Class
-
-static void sendApplicationLog(const char *log, const char *appId);
+  static void sendApplicationLog(const char *log, const char *appId);
 ```
 
-ADFEventSenderクラスのStatic Methodとして**sendApplicationLog**という関数があります。log引数にアプリケーションのアクション文字列をパラメータとして渡すとアドフリくんSDKはKPI分析用のEventを送信します。
-
-log引数に渡す文字列は以下の例をご参考ください。
+`ADFEventSender`クラスに、`sendApplicationLog`という関数があります。<br>
+`log`引数に以下のアプリケーションアクションを表す文字列を渡すことで、KPI 分析用のイベントを送信します。
 
 ### アプリケーションアクション文字列の例
 
@@ -47,18 +44,41 @@ log引数に渡す文字列は以下の例をご参考ください。
 
 ## 再生時の追加情報送信
 
-  再生情報の中にアプリケーションのユーザ情報など追加情報を設定することでKPI分析を行う際により正確・多様な分析ができるようになります。
-  playWithCustomParams関数のCustom Parameter引数を利用して追加情報送信ができます。
+再生情報の中にアプリケーションのユーザ情報など追加情報を設定することで、KPI 分析を行う際により正確・多様な分析ができるようになります。
+`playWithCustomParams`関数の`customParams`引数を利用して追加情報送信ができます。
 
-  ```cpp
-    std::map<std::string,std::string> customParam;
-    customParam["user_hash"] = "abcdef";
-    Adfurikun::ADFMovieReward::playWithCustomParams("広告枠ID", customParam);
-  ```
+```cpp
+  std::map<std::string,std::string> customParam;
+  customParam["user_hash"] = "abcdef";
+  Adfurikun::ADFMovieReward::playWithCustomParams("広告枠ID", customParam);
+```
 
   Custom ParameterはMapタイプでキーは別途決められたものはありませんので、実装の前にGlossomの担当者とご相談下さい。また、よく使われるキーは下記になります。
 
   |キー|説明|
   | :--: | :-- |
-  |user_hash|アプリケーションに登録されているユーザID、またはそれに相当するHash値|
+  |`user_hash`|アプリケーションに登録されているユーザID、またはそれに相当するHash値|
 
+## DAUの計測
+
+アプリケーション起動時に`ADFEventSender`クラスの`logApplicationLaunched`関数を呼び出す事で、より正確なDAUを計測できます。
+
+```cpp
+  static void logApplicationLaunched(const std::vector<std::string>& appIds);
+  static void logApplicationLaunched(const std::vector<std::string>& appIds, const std::string& userId);
+```
+
+|パラメータ|説明|
+| :--: | :-- |
+|`appIds`|DAUを計測する全ての広告枠IDを含む配列|
+|`userId`|アプリケーション側で発行する、ユーザーを一意に識別するID。<br>指定しない場合は、アドフリくんSDK側で自動的に発行されるIDが使用されます|
+
+### Sample Code
+
+```cpp
+  std::vector<std::string> appIds;
+  appIds.push_back("000000000");
+  appIds.push_back("111111111");
+  appIds.push_back("222222222");
+  Adfurikun::ADFEventSender::logApplicationLaunched(appIds, "abcdef");
+```
