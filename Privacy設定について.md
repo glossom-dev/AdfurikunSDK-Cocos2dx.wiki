@@ -104,7 +104,7 @@ Vungle|
 `ADFMovieOptions`クラスの以下のメソッドを使用して、子供向けアプリでの特定アドネットワークの動作を無効化します。
 
  ```cpp
- static void applicationForChild()
+ static void applicationIsForChild()
  ```
 
 ### 対応するアドネットワーク
