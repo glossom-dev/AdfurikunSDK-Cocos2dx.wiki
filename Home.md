@@ -42,5 +42,6 @@
 * [FAQ](https://support.adfurikun.jp/hc/ja)
 
 ### その他
+* [[自動モードから手動モードへの移行手順]]
 * [[エラーコードリファレンス]]
 * [[旧SDK（adfurikunSDK_Cocos2dx）からアップデートする場合]]
