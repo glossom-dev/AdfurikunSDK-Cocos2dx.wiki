@@ -61,17 +61,4 @@ static void setRegion(ADFRegionOption region)
 端末設定に関係なく、指定した地域向けの広告が配信されます。<br>
 詳しくは[Q.アドフリくんSDKでの言語判定はどのように行っていますか？](https://support.adfurikun.jp/hc/ja/articles/360023114033-%E3%82%A2%E3%83%89%E3%83%95%E3%83%AA%E3%81%8F%E3%82%93%E3%81%AESDK%E3%81%AB%E3%81%A4%E3%81%84%E3%81%A6-iOS-Android#:~:text=Q.%E3%82%A2%E3%83%89%E3%83%95%E3%83%AA%E3%81%8F%E3%82%93SDK%E3%81%A7%E3%81%AE%E8%A8%80%E8%AA%9E%E5%88%A4%E5%AE%9A%E3%81%AF%E3%81%A9%E3%81%AE%E3%82%88%E3%81%86%E3%81%AB%E8%A1%8C%E3%81%A3%E3%81%A6%E3%81%84%E3%81%BE%E3%81%99%E3%81%8B%EF%BC%9F)をご参照ください。
 
----
-
-```cpp
-static void applicationIsForChild(void)
-```
-
-アプリケーションが子供向けの場合、特定のAdnetworkが動作しないようにします。
-
-現在のアドフリくんSDKでは次のアドネットワークが対象になります。
-
-停止されるアドネットワーク | 
-:--- | 
-AppLovin | 
 
