@@ -40,6 +40,13 @@ XcodeのTARGETS > Build Phases の以下設定に`$(inherited)`を追加する�
 </details>
 
 <details>
+    <summary><u><b>Swift Package Managerを利用する場合</b></u></summary>
+    <br>
+iOSマニュアルの<a href="https://github.com/glossom-dev/AdfurikunSDK-iOS/wiki/アドフリくんSDKの導入#swift-package-managerを使う場合">Swift Package Managerを利用する場合</a>を参考に導入して下さい。
+
+</details>
+
+<details>
     <summary><u><b>手動で導入する場合</b></u></summary>
     <br>
 <a href="https://adfurikun.jp/adfurikun/download">アドフリくん管理画面のダウンロードページ</a>からiOS SDKをダウンロードします。<br>
