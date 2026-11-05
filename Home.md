@@ -1,5 +1,6 @@
 ### 更新履歴
 * [[更新履歴]]
+* [[ver2.1.x以前から2.2.0以降への移行について]]
 * [[ver1.x.x系から2.x.x系への移行について]]
 
 ### SDKの導入及び更新
@@ -39,6 +40,7 @@
 * [FAQ](https://support.adfurikun.jp/hc/ja)
 
 ### その他
+* [[ProGuardの設定]]
 * [[自動モードから手動モードへの移行手順]]
 * [[エラークラスの説明]]
 * [エラーコードリファレンス](https://github.com/glossom-dev/AdfurikunSDK-iOS/wiki/エラーコードリファレンス)

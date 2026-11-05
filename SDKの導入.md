@@ -6,18 +6,45 @@
 ## iOS
 
 ### 1. adfurikunPlugin_Cocos2dxをXcodeに導入
-使用するCocos2dxのバージョンが3.x.xの場合は、パッケージ内の**Classes/v3/adfurikun/ADFMovieReward.h**をXcodeにドラッグ&ドロップします。<br>
-Cocos2dxのバージョンが2.x.xの場合は、パッケージ内の**Classes/v2/adfurikun/ADFMovieReward.h**をXcodeにドラッグ&ドロップします。<br>
+パッケージ内の**Classes/adfurikun/ADFMovieReward.h**をXcodeにドラッグ&ドロップします。<br>
 「Add to targets」で対象のプロジェクトを選択してFinishを押下します。
 
 ![Android Studio](images/setting/iOS/1-1-1.png)
 
-2. **pro.ios_mac/ios/adfurikun**ディレクトリをXcodeにドラッグ&ドロップします。<br>
+2. パッケージ内の**Classes/iOS**ディレクトリをXcodeにドラッグ&ドロップします。<br>
 「Add to targets」で対象のプロジェクトを選択してFinishを押下します。
 
 ![Android Studio](images/setting/iOS/1-1-2.png)
 
 ### 2. アドフリくんiOS SDKを導入
+
+<details open>
+<summary><u><b>Swift Package Manager(SPM)を利用する場合</b></u></summary>
+
+アプリケーションのXcodeプロジェクトにSPMを使ってアドフリくん iOS SDKを導入します。
+
+```
+  https://github.com/glossom-dev/Adfurikun-SPM-Core
+```
+
+SPMで導入する方法については[こちら](https://github.com/glossom-dev/AdfurikunSDK-iOS/wiki/アドフリくんSDKの導入#swift-package-managerを使う場合)の内容に詳しく書いてあります。<br>
+アプリケーションに導入するアドネットワークのみ導入するなど開発環境に合わせて導入をしてください。**Dependency Rule** には **[Up to Next Major Version]** を選択することをおすすめします。<br>
+↓アドフリくん iOS SDK 4.5.0verを導入する際は以下のようになります。
+```
+  https://github.com/glossom-dev/Adfurikun-SPM-Afio      : 4.5.0
+  https://github.com/glossom-dev/Adfurikun-SPM-AppLovin  : 4.5.0
+  https://github.com/glossom-dev/Adfurikun-SPM-Five      : 4.5.0
+  https://github.com/glossom-dev/Adfurikun-SPM-Fyber     : 4.5.0
+  https://github.com/glossom-dev/Adfurikun-SPM-InMobi    : 4.5.0
+  https://github.com/glossom-dev/Adfurikun-SPM-Maio      : 4.5.0
+  https://github.com/glossom-dev/Adfurikun-SPM-Mintegral : 4.5.0
+  https://github.com/glossom-dev/Adfurikun-SPM-Pangle    : 4.5.0
+  https://github.com/glossom-dev/Adfurikun-SPM-UnityAds  : 4.5.0
+  https://github.com/glossom-dev/Adfurikun-SPM-Vungle    : 4.5.0
+  https://github.com/glossom-dev/Adfurikun-SPM-AdMob     : 4.5.0
+```
+
+</details>
 
 <details>
     <summary><u><b>CocoaPodsを利用する場合</b></u></summary>
@@ -36,13 +63,6 @@ XcodeのTARGETS > Build Phases の以下設定に`$(inherited)`を追加する�
 ・OTHER_LDFLAGS
 ```
 ![Android Studio](images/setting/iOS/1-1-6.png)
-
-</details>
-
-<details>
-    <summary><u><b>Swift Package Managerを利用する場合</b></u></summary>
-    <br>
-iOSマニュアルの<a href="https://github.com/glossom-dev/AdfurikunSDK-iOS/wiki/アドフリくんSDKの導入#swift-package-managerを使う場合">Swift Package Managerを利用する場合</a>を参考に導入して下さい。
 
 </details>
 
@@ -67,21 +87,12 @@ iOSマニュアルの<a href="https://github.com/gree-glossom/gls-adfurikunsdk-i
 
 - [アドフリくん管理画面のダウンロードページ](https://adfurikun.jp/adfurikun/download)からダウンロードした<br>
   Cocos2dx SDK(`adfurikunSDK_Cocos2dx_moviereward_{バージョン番号}.zip`)を展開してください。
-- 展開後、使用するCocos2d-xのバージョンに応じて、下記の通りに導入手順を実施してください。
+- 展開後、下記の通りに導入手順を実施してください。
 
-#### バージョン2系(2.x.x)の場合
-
-- 展開したフォルダ内の`AdfurikunSampleCocos2dx/Classes/v2/adfurikun`フォルダを、<br>
+- 展開したフォルダ内の`AdfurikunSampleCocos2dx/Classes/adfurikun`フォルダを、<br>
   アプリのプロジェクトの`Classes`フォルダ内にコピーしてください。
-- 展開したフォルダ内の`AdfurikunSampleCocos2dx/proj.android-studio_v2/app/src/jp`フォルダを、<br>
-  アプリのプロジェクトの`src`フォルダ内にコピーしてください。
-
-#### バージョン3系(3.x.x)の場合
-
-- 展開したフォルダ内の`AdfurikunSampleCocos2dx/Classes/v3/adfurikun`フォルダを、<br>
-  アプリのプロジェクトの`Classes`フォルダ内にコピーしてください。
-- 展開したフォルダ内の`AdfurikunSampleCocos2dx/proj.android-studio_v3/app/src/jp`フォルダを、<br>
-  アプリのプロジェクトの`src`フォルダ内にコピーしてください。
+- 展開したフォルダ内の`AdfurikunSampleCocos2dx/Classes/android/src/main/java/jp/tjkapp/adfurikun`フォルダを、<br>
+  アプリのプロジェクトの`src/jp/tjkapp`フォルダ内にコピーしてください。
 
 ### 2. アドフリくん Android SDK を導入
 
@@ -98,20 +109,16 @@ Android マニュアルの[アドフリくんSDKの導入](https://github.com/gl
 
 アプリのプロジェクトの`app/src/jni/Android.mk`の`LOCAL_SRC_FILES`に、<br>
 「1. アドフリくん Cocos2dx SDK を導入」でプロジェクトに追加した下記のファイルのパスを追記してください。
-- Cocos2dxのバージョンが3.x.xの場合
-  - `../../../Classes/v3/ADFMovieReward.cpp`
-  - `../../../Classes/v3/jp_tjkapp_adfurikun_appopenad_cocos2dx_AdfurikunAppOpenAdActivityBridge.cpp`
-- Cocos2dxのバージョンが2.x.xの場合
-  - `../../../Classes/v2/ADFMovieReward.cpp`
-  - `../../../Classes/v2/jp_tjkapp_adfurikun_appopenad_cocos2dx_AdfurikunAppOpenAdActivityBridge.cpp`
+- `../../../Classes/adfurikun/ADFMovieReward.cpp`
+- `../../../Classes/adfurikun/jp_tjkapp_adfurikun_appopenad_cocos2dx_AdfurikunAppOpenAdActivityBridge.cpp`
 
-バージョンが3.x.xの場合の例
+記述例
 ```
 LOCAL_SRC_FILES := （省略） \
                    （省略） \
                    （省略） \
-                   ../../../Classes/v3/adfurikun/ADFMovieReward.cpp \
-                   ../../../Classes/v3/adfurikun/jp_tjkapp_adfurikun_appopenad_cocos2dx_AdfurikunAppOpenAdActivityBridge.cpp
+                   ../../../Classes/adfurikun/ADFMovieReward.cpp \
+                   ../../../Classes/adfurikun/jp_tjkapp_adfurikun_appopenad_cocos2dx_AdfurikunAppOpenAdActivityBridge.cpp
 ```
 
 ![Android Studio](images/setting/android/1-1-1.png)
@@ -157,28 +164,24 @@ public class AppActivity extends Cocos2dxActivity{
 </details>
 
 <details>
-    <summary><u><b>リワード広告</b></u></summary>
+    <summary><u><b>動画リワード広告</b></u></summary>
     <br>
 
 アプリのプロジェクトの`app/src/jni/Android.mk`の`LOCAL_SRC_FILES`に、<br>
 「1. アドフリくん Cocos2dx SDK を導入」でプロジェクトに追加した下記のファイルのパスを追記してください。
-- Cocos2dxのバージョンが3.x.xの場合
-  - `../../../Classes/v3/ADFMovieReward.cpp`
-  - `../../../Classes/v3/jp_tjkapp_adfurikun_moviereward_cocos2dx_AdfurikunRewardActivityBridge.cpp`
-- Cocos2dxのバージョンが2.x.xの場合
-  - `../../../Classes/v2/ADFMovieReward.cpp`
-  - `../../../Classes/v2/jp_tjkapp_adfurikun_moviereward_cocos2dx_AdfurikunRewardActivityBridge.cpp`
+- `../../../Classes/adfurikun/ADFMovieReward.cpp`
+- `../../../Classes/adfurikun/jp_tjkapp_adfurikun_moviereward_cocos2dx_AdfurikunRewardActivityBridge.cpp`
 
-バージョンが3.x.xの場合の例
+記述例
 ```
 LOCAL_SRC_FILES := （省略） \
                    （省略） \
                    （省略） \
-                   ../../../Classes/v3/adfurikun/ADFMovieReward.cpp \
-                   ../../../Classes/v3/adfurikun/jp_tjkapp_adfurikun_moviereward_cocos2dx_AdfurikunRewardActivityBridge.cpp
+                   ../../../Classes/adfurikun/ADFMovieReward.cpp \
+                   ../../../Classes/adfurikun/jp_tjkapp_adfurikun_moviereward_cocos2dx_AdfurikunRewardActivityBridge.cpp
 ```
 
-#### リワード広告 ライフサイクル
+#### 動画リワード広告 ライフサイクル
 
 `AdfurikunRewardActivityBridge`クラスは、Activityのライフサイクルに連動させる必要があります。<br>
 アプリで使用するActivityのライフサイクルメソッドに、`AdfurikunRewardActivityBridge`のライフサイクルメソッドを記述して下さい。
@@ -225,20 +228,16 @@ public class AppActivity extends Cocos2dxActivity{
 
 アプリのプロジェクトの`app/src/jni/Android.mk`の`LOCAL_SRC_FILES`に、<br>
 「1. アドフリくん Cocos2dx SDK を導入」でプロジェクトに追加した下記のファイルのパスを追記してください。
-- Cocos2dxのバージョンが3.x.xの場合
-  - `../../../Classes/v3/ADFMovieReward.cpp`
-  - `../../../Classes/v3/jp_tjkapp_adfurikun_interstitial_cocos2dx_AdfurikunInterstitialActivityBridge.cpp`
-- Cocos2dxのバージョンが2.x.xの場合
-  - `../../../Classes/v2/ADFMovieReward.cpp`
-  - `../../../Classes/v2/jp_tjkapp_adfurikun_interstitial_cocos2dx_AdfurikunInterstitialActivityBridge.cpp`
+- `../../../Classes/adfurikun/ADFMovieReward.cpp`
+- `../../../Classes/adfurikun/jp_tjkapp_adfurikun_interstitial_cocos2dx_AdfurikunInterstitialActivityBridge.cpp`
 
-バージョンが3.x.xの場合の例
+記述例
 ```
 LOCAL_SRC_FILES := （省略） \
                    （省略） \
                    （省略） \
-                   ../../../Classes/v3/adfurikun/ADFMovieReward.cpp \
-                   ../../../Classes/v3/adfurikun/jp_tjkapp_adfurikun_interstitial_cocos2dx_AdfurikunInterstitialActivityBridge.cpp
+                   ../../../Classes/adfurikun/ADFMovieReward.cpp \
+                   ../../../Classes/adfurikun/jp_tjkapp_adfurikun_interstitial_cocos2dx_AdfurikunInterstitialActivityBridge.cpp
 ```
 
 #### インタースティシャル広告 ライフサイクル
@@ -293,20 +292,16 @@ public class AppActivity extends Cocos2dxActivity{
 
 アプリのプロジェクトの`app/src/jni/Android.mk`の`LOCAL_SRC_FILES`に、<br>
 「1. アドフリくん Cocos2dx SDK を導入」でプロジェクトに追加した下記のファイルのパスを追記してください。
-- Cocos2dxのバージョンが3.x.xの場合
-  - `../../../Classes/v3/ADFMovieReward.cpp`
-  - `../../../Classes/v3/jp_tjkapp_adfurikun_nativead_cocos2dx_AdfurikunNativeAdActivityBridge.cpp`
-- Cocos2dxのバージョンが2.x.xの場合
-  - `../../../Classes/v2/ADFMovieReward.cpp`
-  - `../../../Classes/v2/jp_tjkapp_adfurikun_nativead_cocos2dx_AdfurikunNativeAdActivityBridge.cpp`
+- `../../../Classes/adfurikun/ADFMovieReward.cpp`
+- `../../../Classes/adfurikun/jp_tjkapp_adfurikun_nativead_cocos2dx_AdfurikunNativeAdActivityBridge.cpp`
 
-バージョンが3.x.xの場合の例
+記述例
 ```
 LOCAL_SRC_FILES := （省略） \
                    （省略） \
                    （省略） \
-                   ../../../Classes/v3/adfurikun/ADFMovieReward.cpp \
-                   ../../../Classes/v3/adfurikun/jp_tjkapp_adfurikun_nativead_cocos2dx_AdfurikunNativeAdActivityBridge.cpp
+                   ../../../Classes/adfurikun/ADFMovieReward.cpp \
+                   ../../../Classes/adfurikun/jp_tjkapp_adfurikun_nativead_cocos2dx_AdfurikunNativeAdActivityBridge.cpp
 ```
 
 #### ネイティブ広告 ライフサイクル
@@ -357,20 +352,16 @@ public class AppActivity extends Cocos2dxActivity{
 
 アプリのプロジェクトの`app/src/jni/Android.mk`の`LOCAL_SRC_FILES`に、<br>
 「1. アドフリくん Cocos2dx SDK を導入」でプロジェクトに追加した下記のファイルのパスを追記してください。
-- Cocos2dxのバージョンが3.x.xの場合
-  - `../../../Classes/v3/ADFMovieReward.cpp`
-  - `../../../Classes/v3/jp_tjkapp_adfurikun_rectangle_cocos2dx_AdfurikunRectangleActivityBridge.cpp`
-- Cocos2dxのバージョンが2.x.xの場合
-  - `../../../Classes/v2/ADFMovieReward.cpp`
-  - `../../../Classes/v2/jp_tjkapp_adfurikun_rectangle_cocos2dx_AdfurikunRectangleActivityBridge.cpp`
+- `../../../Classes/adfurikun/ADFMovieReward.cpp`
+- `../../../Classes/adfurikun/jp_tjkapp_adfurikun_rectangle_cocos2dx_AdfurikunRectangleActivityBridge.cpp`
 
-バージョンが3.x.xの場合の例
+記述例
 ```
 LOCAL_SRC_FILES := （省略） \
                    （省略） \
                    （省略） \
-                   ../../../Classes/v3/adfurikun/ADFMovieReward.cpp \
-                   ../../../Classes/v3/adfurikun/jp_tjkapp_adfurikun_rectangle_cocos2dx_AdfurikunRectangleActivityBridge.cpp
+                   ../../../Classes/adfurikun/ADFMovieReward.cpp \
+                   ../../../Classes/adfurikun/jp_tjkapp_adfurikun_rectangle_cocos2dx_AdfurikunRectangleActivityBridge.cpp
 ```
 
 #### レクタングル広告 ライフサイクル
@@ -421,20 +412,16 @@ public class AppActivity extends Cocos2dxActivity{
 
 アプリのプロジェクトの`app/src/jni/Android.mk`の`LOCAL_SRC_FILES`に、<br>
 「1. アドフリくん Cocos2dx SDK を導入」でプロジェクトに追加した下記のファイルのパスを追記してください。
-- Cocos2dxのバージョンが3.x.xの場合
-  - `../../../Classes/v3/ADFMovieReward.cpp`
-  - `../../../Classes/v3/jp_tjkapp_adfurikun_banner_cocos2dx_AdfurikunBannerActivityBridge.cpp`
-- Cocos2dxのバージョンが2.x.xの場合
-  - `../../../Classes/v2/ADFMovieReward.cpp`
-  - `../../../Classes/v2/jp_tjkapp_adfurikun_banner_cocos2dx_AdfurikunBannerActivityBridge.cpp`
+- `../../../Classes/adfurikun/ADFMovieReward.cpp`
+- `../../../Classes/adfurikun/jp_tjkapp_adfurikun_banner_cocos2dx_AdfurikunBannerActivityBridge.cpp`
 
-バージョンが3.x.xの場合の例
+記述例
 ```
 LOCAL_SRC_FILES := （省略） \
                    （省略） \
                    （省略） \
-                   ../../../Classes/v3/adfurikun/ADFMovieReward.cpp \
-                   ../../../Classes/v3/adfurikun/jp_tjkapp_adfurikun_banner_cocos2dx_AdfurikunBannerActivityBridge.cpp
+                   ../../../Classes/adfurikun/ADFMovieReward.cpp \
+                   ../../../Classes/adfurikun/jp_tjkapp_adfurikun_banner_cocos2dx_AdfurikunBannerActivityBridge.cpp
 ```
 
 ##### バナー広告 ライフサイクル
@@ -481,67 +468,7 @@ public class AppActivity extends Cocos2dxActivity{
 
 ### 4. ProGuardの設定
 
-ProGuardを有効にする場合、以下の内容を**proguard-rules.pro**へ追記してください。<br>
-
-<details>
-<summary><u><b>ProGuard内容</b></u></summary>
-
-```
-# <-- Cocos2dx -->
--keep class org.cocos2dx.lib.** { *; }
--keep class com.chukong.cocosplay.** { *; }
--keep class org.cocos2dx.cpp.AppActivity { *; }
--keep class jp.tjkapp.adfurikun.** { *; }
-
-# <!-- 動画リワード ProGuard設定 ->
-# Support for Adfurikun Movie Reward
--keep interface jp.tjkapp.adfurikunsdk.moviereward.**
--keep class jp.tjkapp.adfurikunsdk.moviereward.** {
-	public *;
-}
--dontwarn jp.tjkapp.adfurikunsdk.moviereward.**
--dontwarn android.webkit.**
-
-## Support for Adfurikun Movie Reward Unity
--keep interface com.unity3d.player.**
--keep class com.unity3d.player.**
--dontwarn com.unity3d.player.**
-
-## Applovin
--keep interface com.applovin.sdk.**
--keep class com.applovin.** { *; }
--dontwarn com.applovin.**
-
-## Maio
--keep class jp.maio.** { *; }
--keep interface jp.maio.** { *; }
--dontwarn jp.maio.**
-
-##Five
--keep class com.five_corp.ad.** { *; }
-
-## Afio
--keep class com.amoad.** { *; }
--keep interface com.amoad.** { *; }
--dontwarn com.amoad.**
-
-# AdMob
--keep class com.google.ads.** { *; }
--keep class com.google.android.gms.ads.** { *; }
-
-# Google Android Advertising ID
--keep class com.google.android.gms.internal.** { *; }
--keep class com.google.android.gms.common.GooglePlayServicesUtil { *; }
--keep class com.google.android.gms.ads.identifier.AdvertisingIdClient { *; }
--keep class com.google.android.gms.ads.identifier.AdvertisingIdClient$Info { *; }
--dontwarn com.google.android.gms.ads.identifier.**
-
-# Pangle
--keep class com.bytedance.sdk.** { *; }
--keep class com.pgl.sys.ces.* {*;}
-```
-
-</details>
+ProGuardを有効にする場合は、[[ProGuardの設定]]をご確認ください。
 
 ### 5. HTTP通信を行うためのセキュリティ許可
 
