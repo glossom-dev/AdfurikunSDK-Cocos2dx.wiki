@@ -70,7 +70,7 @@ XcodeのTARGETS > Build Phases の以下設定に`$(inherited)`を追加する�
     <summary><u><b>手動で導入する場合</b></u></summary>
     <br>
 <a href="https://adfurikun.jp/adfurikun/download">アドフリくん管理画面のダウンロードページ</a>からiOS SDKをダウンロードします。<br>
-iOSマニュアルの<a href="https://github.com/gree-glossom/gls-adfurikunsdk-ios-manual/wiki/手動で追加する場合">手動で追加する場合</a>を参考に導入して下さい。
+iOSマニュアルの<a href="https://github.com/glossom-dev/AdfurikunSDK-iOS/wiki/アドフリくんSDKの導入#手動で追加する場合">手動で追加する場合</a>を参考に導入して下さい。
 
 #### トラブルシューティング
 ##### アドネットワークファイルでのビルドエラーについて
