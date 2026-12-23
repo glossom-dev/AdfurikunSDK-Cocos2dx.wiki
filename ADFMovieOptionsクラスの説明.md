@@ -15,6 +15,19 @@ static void setTestMode(bool mode)
 広告をテストモードで配信するかを設定します。アプリをリリースする時はfalseにしてください。<br>
 アドネットワークによって動作が異なります。詳細は<a href="https://github.com/glossom-dev/AdfurikunSDK-iOS/wiki/テストモード#テストモードで可能な機能">iOS</a>、<a href="https://github.com/glossom-dev/AdfurikunSDK-Android/wiki/テストモード#テストモードで可能な機能">Android</a>のドキュメントを参照ください。
 
+> [!NOTE]
+> テストモードの API は、**広告タイプを問わず、広告枠の初期化より前**に呼び出してください。
+> 広告タイプごとの初期化処理は、次のとおりです。
+>
+> |広告タイプ|初期化処理|
+> |:--|:--|
+> |動画リワード|`ADFMovieReward` の `initializeWithAppID`|
+> |インタースティシャル|`ADFInterstitial` の `initializeWithAppID`|
+> |ネイティブ|`ADFNativeAd` の `initializeWithAppID`|
+> |バナー|`ADFBanner` の `initializeWithAppID`|
+> |レクタングル|`ADFRectangle` の `initializeWithAppID`|
+> |アプリ起動時|`ADFAppOpenAd` の `initializeWithAppID`|
+
 ---
 ```C++
 static const char* version(void)
